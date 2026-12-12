@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR" class="scroll-smooth no-js">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,151 +53,24 @@
 
     <!-- Gerador de QR Code (qrcode-generator, MIT) -->
     <script src="js/qrcode.js" defer></script>
+    <script src="js/interacoes.js" defer></script>
 
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans + Dancing Script -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Configuração Customizada Tailwind (Paleta #C92519 & #FFFFFF) -->
+    <!-- Ativa animações só com JavaScript; se o script de interações falhar, o conteúdo aparece mesmo assim -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        crimsonPrimary: '#C92519',
-                        crimsonDark: '#A31C12',
-                        crimsonLight: '#FDF2F1',
-                        pureWhite: '#FFFFFF',
-                        softSurface: '#F8F9FA',
-                        neutralBorder: '#E5E7EB',
-                        charcoal: '#1F2937',
-                        inkBlack: '#111827',
-                        mutedSlate: '#6B7280',
-                        logoGray: '#373A3C'
-                    },
-                    fontFamily: {
-                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
-                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-                        script: ['"Dancing Script"', 'cursive']
-                    },
-                    boxShadow: {
-                        soft: '0 10px 30px -10px rgba(17, 24, 39, 0.08)',
-                        crimson: '0 10px 25px -5px rgba(201, 37, 25, 0.30)'
-                    }
-                }
-            }
-        };
+        document.documentElement.classList.remove('no-js');
+        setTimeout(function () {
+            if (!window.__ctInteracoesReady) document.documentElement.classList.add('no-js');
+        }, 4000);
     </script>
 
-    <style>
-        /* Malha têxtil animada confinada exclusivamente à seção Hero */
-        #hero-fabric-wave {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 1;
-            display: block;
-        }
+    <!-- CSS do site (Tailwind compilado: npm run build:css) -->
+    <link rel="stylesheet" href="css/site.css" />
 
-        /* Texturas realistas dos tecidos (combinadas com cor dinâmica via background-color) */
-        .swatch-silk {
-            background-image: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.55) 55%, rgba(0,0,0,0.12) 100%);
-        }
-        .swatch-linen {
-            background-image:
-                repeating-linear-gradient(0deg, rgba(0,0,0,0.08) 0px, rgba(0,0,0,0.08) 1px, transparent 1px, transparent 4px),
-                repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 1px, transparent 1px, transparent 4px);
-        }
-        .swatch-velvet {
-            background-image: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.32) 0%, rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.42) 100%);
-        }
-        .swatch-crepe {
-            background-image: radial-gradient(rgba(0,0,0,0.12) 1px, transparent 1px), radial-gradient(rgba(255,255,255,0.22) 1px, transparent 1px);
-            background-size: 6px 6px;
-            background-position: 0 0, 3px 3px;
-        }
-        .swatch-wool {
-            background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.16) 0px, rgba(255,255,255,0.16) 2px, rgba(0,0,0,0.14) 2px, rgba(0,0,0,0.14) 4px);
-        }
-        .swatch-cotton {
-            background-image:
-                repeating-linear-gradient(0deg, rgba(255,255,255,0.24) 0px, rgba(255,255,255,0.24) 1px, transparent 1px, transparent 3px),
-                repeating-linear-gradient(90deg, rgba(0,0,0,0.07) 0px, rgba(0,0,0,0.07) 1px, transparent 1px, transparent 3px);
-        }
-        .swatch-jacquard {
-            background-image:
-                linear-gradient(30deg, rgba(255,255,255,0.22) 12%, transparent 12.5%, transparent 87%, rgba(255,255,255,0.22) 87.5%),
-                linear-gradient(150deg, rgba(0,0,0,0.12) 12%, transparent 12.5%, transparent 87%, rgba(0,0,0,0.12) 87.5%);
-            background-size: 20px 35px;
-        }
-        .swatch-tulle {
-            background-image:
-                radial-gradient(circle, rgba(255,255,255,0.45) 1px, transparent 1.5px),
-                radial-gradient(circle, rgba(0,0,0,0.10) 1px, transparent 1.5px);
-            background-size: 8px 8px;
-            background-position: 0 0, 4px 4px;
-        }
-        .swatch-knit {
-            background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 1.5px, rgba(0,0,0,0.09) 1.5px, rgba(0,0,0,0.09) 3px);
-        }
-
-        /* Animações suaves */
-        @keyframes pulseSlow {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-4px); }
-        }
-        .mascot-float {
-            animation: pulseSlow 3.4s ease-in-out infinite;
-        }
-
-        @keyframes dotBounce {
-            0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
-            40% { transform: scale(1); opacity: 1; }
-        }
-        .typing-dot {
-            animation: dotBounce 1.2s infinite ease-in-out both;
-        }
-        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-        /* Estilos exclusivos de Impressão / Romaneio PDF */
-        @media print {
-            body > *:not(#printable-romaneio-area) {
-                display: none !important;
-            }
-            #printable-romaneio-area {
-                display: block !important;
-                position: static !important;
-                width: 100% !important;
-                background: #FFFFFF !important;
-                color: #111827 !important;
-                padding: 0 !important;
-                margin: 0 !important;
-            }
-        }
-
-        /* Barra de rolagem limpa */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #FFFFFF;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #D1D5DB;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #C92519;
-        }
-    </style>
 </head>
 <body class="bg-pureWhite text-charcoal font-sans antialiased selection:bg-crimsonPrimary selection:text-pureWhite">
 
@@ -207,9 +80,10 @@
     </div>
 
     <!-- Cabeçalho / Navbar Fixo -->
-    <header class="sticky top-0 z-40 bg-pureWhite/95 backdrop-blur-md border-b border-neutralBorder transition-all">
+    <header id="site-header" class="site-header sticky top-0 z-40 bg-pureWhite/90 backdrop-blur-md border-b border-neutralBorder">
+        <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 sm:h-24 gap-3">
+            <div class="header-row flex items-center justify-between h-20 sm:h-24 gap-3">
                 <!-- Logotipo Oficial Casa dos Tecidos -->
                 <div class="flex items-center gap-2 shrink-0">
                     <a href="#inicio" class="group flex items-center focus:outline-none" aria-label="Casa dos Tecidos - Início">
@@ -236,20 +110,20 @@
                 </div>
 
                 <!-- Links de Navegação Desktop -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal">
-                    <a href="#inicio" class="hover:text-crimsonPrimary transition-colors">Início</a>
-                    <a href="#catalogo" class="hover:text-crimsonPrimary transition-colors">Catálogo</a>
-                    <a href="#provador-compose" class="hover:text-crimsonPrimary transition-colors">Composê</a>
-                    <a href="#inspiracoes" class="hover:text-crimsonPrimary transition-colors">Inspirações</a>
-                    <a href="#bandeira-atelier" class="hover:text-crimsonPrimary transition-colors">Amostras</a>
-                    <a href="#calculadora" class="hover:text-crimsonPrimary transition-colors">Calculadora</a>
-                    <a href="#contato" class="hover:text-crimsonPrimary transition-colors">Contato</a>
+                <nav id="desktop-nav" class="hidden lg:flex items-center gap-6 text-sm font-medium text-charcoal" aria-label="Navegação principal">
+                    <a href="#inicio" class="nav-link hover:text-crimsonPrimary transition-colors">Início</a>
+                    <a href="#catalogo" class="nav-link hover:text-crimsonPrimary transition-colors">Catálogo</a>
+                    <a href="#provador-compose" class="nav-link hover:text-crimsonPrimary transition-colors">Composê</a>
+                    <a href="#inspiracoes" class="nav-link hover:text-crimsonPrimary transition-colors">Inspirações</a>
+                    <a href="#bandeira-atelier" class="nav-link hover:text-crimsonPrimary transition-colors">Amostras</a>
+                    <a href="#calculadora" class="nav-link hover:text-crimsonPrimary transition-colors">Calculadora</a>
+                    <a href="#contato" class="nav-link hover:text-crimsonPrimary transition-colors">Contato</a>
                 </nav>
 
                 <!-- Status Dinâmico + Busca Rápida + Botão Orçamento + Atalho Admin -->
                 <div class="flex items-center gap-2 sm:gap-2.5">
                     <!-- Selo Dinâmico Loja Aberta Agora -->
-                    <div id="header-store-status" class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-softSurface border border-neutralBorder text-[11px] font-semibold text-charcoal">
+                    <div id="header-store-status" class="hidden xl:inline-flex whitespace-nowrap items-center gap-1.5 px-3 py-1.5 rounded-full bg-softSurface border border-neutralBorder text-[11px] font-semibold text-charcoal">
                         <span id="header-store-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                         <span id="header-store-status-text">Loja Aberta Agora</span>
                     </div>
@@ -276,7 +150,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>
                         <span>Orçamento</span>
-                        <span id="cart-badge" class="bg-pureWhite text-crimsonPrimary font-bold text-xs px-2 py-0.5 rounded-full">0</span>
+                        <span id="cart-badge" class="cart-badge bg-pureWhite text-crimsonPrimary font-bold text-xs px-2 py-0.5 rounded-full">0</span>
                     </button>
 
                     <!-- Botão Menu Mobile -->
@@ -319,30 +193,36 @@
     </header>
 
     <!-- Seção Principal (Hero com Malha Têxtil Animada Suave e Translúcida) -->
-    <section id="inicio" class="relative overflow-hidden py-14 sm:py-20 lg:py-24 bg-pureWhite border-b border-neutralBorder">
+    <section id="inicio" class="hero-section relative overflow-hidden py-12 sm:py-20 lg:py-24 bg-pureWhite border-b border-neutralBorder">
         <canvas id="hero-fabric-wave" aria-hidden="true"></canvas>
+        <div class="hero-glow hero-glow--a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--b" aria-hidden="true"></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 <!-- Coluna Esquerda: Editorial & CTAs -->
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pureWhite border border-crimsonPrimary/25 text-crimsonPrimary text-xs font-semibold tracking-wider uppercase shadow-xs">
+                <div class="hero-copy lg:col-span-7 space-y-6">
+                    <div data-reveal class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pureWhite border border-crimsonPrimary/25 text-crimsonPrimary text-xs font-semibold tracking-wider uppercase shadow-xs">
                         <span class="w-2 h-2 rounded-full bg-crimsonPrimary animate-pulse"></span>
                         <span id="hero-badge-text">Tradição Têxtil &amp; Alta Costura</span>
                     </div>
 
-                    <h1 id="hero-title-text" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-inkBlack leading-[1.12] tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
+                    <h1 id="hero-title-text" data-reveal style="--reveal-delay: 80ms" class="font-serif text-[2.6rem] sm:text-6xl lg:text-7xl font-bold text-inkBlack leading-[1.12] tracking-tight drop-shadow-[0_1px_0_rgba(255,255,255,0.9)]">
                         A Arte de Vestir e Decorar com <span class="italic text-crimsonPrimary">Excelência</span>
                     </h1>
 
-                    <p id="hero-subtitle-text" class="text-base sm:text-lg text-charcoal max-w-2xl leading-relaxed bg-pureWhite/90 backdrop-blur-xs p-4 rounded-2xl border border-neutralBorder/80">
+                    <p data-reveal style="--reveal-delay: 140ms" class="hero-rotator text-lg sm:text-xl font-semibold text-inkBlack" aria-live="polite">
+                        Tecidos para <span id="hero-rotating-word" class="hero-rotating-word">vestidos de festa</span>
+                    </p>
+
+                    <p id="hero-subtitle-text" data-reveal style="--reveal-delay: 200ms" class="text-base sm:text-lg text-charcoal/90 max-w-2xl leading-relaxed">
                         Curadoria exclusiva de tecidos nobres, fibras naturais, alfaiataria estruturada e revestimentos para decoração. Atendimento especializado de segunda a sábado e envio para cidades vizinhas.
                     </p>
 
-                    <div class="flex flex-wrap items-center gap-4 pt-1">
-                        <a href="#catalogo" class="inline-flex items-center justify-center gap-2.5 bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-semibold px-7 py-4 rounded-full shadow-crimson transition-all hover:-translate-y-0.5">
+                    <div data-reveal style="--reveal-delay: 260ms" class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-3 sm:gap-4 pt-1">
+                        <a href="#catalogo" class="btn-shine group inline-flex items-center justify-center gap-2.5 bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-semibold px-7 py-4 rounded-full shadow-crimson transition-all hover:-translate-y-0.5">
                             <span>Explorar Catálogo</span>
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
                             </svg>
                         </a>
@@ -356,18 +236,18 @@
                     </div>
 
                     <!-- Selos de Diferenciais -->
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 pt-6 border-t border-neutralBorder">
-                        <div class="flex items-center gap-3 bg-pureWhite p-3 rounded-2xl border border-neutralBorder shadow-xs">
-                            <div id="hero-seal1-badge" class="w-10 h-10 rounded-xl bg-crimsonLight text-crimsonPrimary flex items-center justify-center font-serif font-bold text-sm shrink-0">+500</div>
+                    <div data-reveal style="--reveal-delay: 320ms" class="hero-seals grid grid-cols-3 gap-2 sm:gap-4 pt-6 border-t border-neutralBorder">
+                        <div class="hero-seal flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-3 bg-pureWhite/90 p-3 rounded-2xl border border-neutralBorder shadow-xs">
+                            <div id="hero-seal1-badge" data-countup class="w-10 h-10 rounded-xl bg-crimsonLight text-crimsonPrimary flex items-center justify-center font-serif font-bold text-sm shrink-0">+500</div>
                             <span id="hero-seal1-text" class="text-xs font-semibold text-inkBlack leading-snug">Padrões em Estoque</span>
                         </div>
-                        <div class="flex items-center gap-3 bg-pureWhite p-3 rounded-2xl border border-neutralBorder shadow-xs">
+                        <div class="hero-seal flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-3 bg-pureWhite/90 p-3 rounded-2xl border border-neutralBorder shadow-xs">
                             <div class="w-10 h-10 rounded-xl bg-crimsonLight text-crimsonPrimary flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>
                             </div>
                             <span id="hero-seal2-text" class="text-xs font-semibold text-inkBlack leading-snug">Corte Sob Medida a partir de 0,5m</span>
                         </div>
-                        <div class="flex items-center gap-3 bg-pureWhite p-3 rounded-2xl border border-neutralBorder shadow-xs">
+                        <div class="hero-seal flex flex-col sm:flex-row items-center sm:items-center text-center sm:text-left gap-2 sm:gap-3 bg-pureWhite/90 p-3 rounded-2xl border border-neutralBorder shadow-xs">
                             <div class="w-10 h-10 rounded-xl bg-crimsonLight text-crimsonPrimary flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                             </div>
@@ -377,8 +257,12 @@
                 </div>
 
                 <!-- Coluna Direita: Cartela Visual de Texturas / Banner Editável -->
-                <div class="lg:col-span-5">
-                    <div class="relative bg-pureWhite p-6 sm:p-8 rounded-3xl shadow-soft border border-neutralBorder">
+                <div class="lg:col-span-5" data-reveal style="--reveal-delay: 220ms">
+                    <div class="hero-card-stage relative">
+                    <span class="hero-chip hero-chip--1" data-parallax="18" aria-hidden="true"></span>
+                    <span class="hero-chip hero-chip--2" data-parallax="-24" aria-hidden="true"></span>
+                    <span class="hero-chip hero-chip--3" data-parallax="12" aria-hidden="true"></span>
+                    <div data-tilt class="tilt-card relative bg-pureWhite p-6 sm:p-8 rounded-3xl shadow-soft border border-neutralBorder">
                         <div class="flex items-center justify-between mb-5 pb-4 border-b border-neutralBorder">
                             <div>
                                 <p class="text-xs uppercase tracking-widest text-crimsonPrimary font-bold">Cartela Selecionada</p>
@@ -401,8 +285,53 @@
                             <a href="#catalogo" class="text-crimsonPrimary font-semibold hover:underline">Ver todos &rarr;</a>
                         </div>
                     </div>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
+
+    <!-- Faixa animada de tecidos -->
+    <div class="marquee-band relative z-10 bg-inkBlack text-pureWhite py-4 overflow-hidden" aria-hidden="true">
+        <div id="marquee-track" class="marquee-track">
+            <!-- Preenchido via JS com os tecidos do catálogo -->
+        </div>
+    </div>
+
+    <!-- Como funciona -->
+    <section id="como-funciona" class="relative z-10 py-16 sm:py-20 bg-pureWhite border-b border-neutralBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12" data-reveal>
+                <span class="text-xs font-bold uppercase tracking-widest text-crimsonPrimary">Simples assim</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-inkBlack mt-1">Do tecido ao seu pedido em 4 passos</h2>
+                <p class="text-sm sm:text-base text-mutedSlate mt-3">Monte o orçamento pelo site, no seu tempo, e finalize com a nossa equipe pelo WhatsApp.</p>
+            </div>
+            <ol class="steps-grid grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                <li data-reveal style="--reveal-delay: 0ms"><a href="#catalogo" class="step-card group">
+                    <span class="step-number">01</span>
+                    <span class="step-icon"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg></span>
+                    <span class="step-title">Escolha tecido e cor</span>
+                    <span class="step-text">Navegue pelo catálogo, veja a cartela de cores e compare fichas técnicas lado a lado.</span>
+                </a></li>
+                <li data-reveal style="--reveal-delay: 90ms"><a href="#calculadora" class="step-card group">
+                    <span class="step-number">02</span>
+                    <span class="step-icon"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></span>
+                    <span class="step-title">Calcule a metragem</span>
+                    <span class="step-text">A calculadora estima quantos metros sua peça, cortina ou estofado precisa.</span>
+                </a></li>
+                <li data-reveal style="--reveal-delay: 180ms"><button type="button" onclick="toggleCartDrawer(true)" class="step-card group">
+                    <span class="step-number">03</span>
+                    <span class="step-icon"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg></span>
+                    <span class="step-title">Monte o orçamento</span>
+                    <span class="step-text">Adicione os cortes, escolha retirada, entrega local ou envio para a sua cidade.</span>
+                </button></li>
+                <li data-reveal style="--reveal-delay: 270ms"><a href="#contato" class="step-card group">
+                    <span class="step-number">04</span>
+                    <span class="step-icon"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></span>
+                    <span class="step-title">Envie pelo WhatsApp</span>
+                    <span class="step-text">Seu pedido chega pronto para a nossa equipe confirmar estoque e combinar a entrega.</span>
+                </a></li>
+            </ol>
         </div>
     </section>
 
@@ -430,6 +359,10 @@
             <!-- Grade de Produtos -->
             <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
                 <!-- Cards gerados via JavaScript -->
+            </div>
+            <div class="catalog-swipe-hint mt-2 flex-col items-center gap-2">
+                <div id="catalog-dots" class="carousel-dots" aria-hidden="true"></div>
+                <span class="text-[11px] text-mutedSlate">Deslize para ver mais tecidos &rarr;</span>
             </div>
 
             <!-- Estado Vazio de Busca -->
@@ -797,15 +730,17 @@
     </section>
 
     <!-- Rodapé Institucional -->
-    <footer class="relative z-10 bg-softSurface text-charcoal py-12 border-t border-neutralBorder">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <img
+    <footer class="relative z-10 bg-softSurface text-charcoal pt-16 pb-8 border-t border-neutralBorder">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-neutralBorder">
+                <div class="lg:col-span-4 space-y-4" data-reveal>
+                    <a href="#inicio" class="inline-flex items-center" aria-label="Casa dos Tecidos - voltar ao início">
+                        <img
                     src=""
                     alt="Logo Casa dos Tecidos"
-                    class="brand-logo-img hidden h-11 w-auto object-contain"
+                    class="brand-logo-img hidden h-12 w-auto object-contain"
                 />
-                <svg class="brand-logo-svg h-11 w-auto overflow-visible" viewBox="0 0 330 108" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Casa dos Tecidos">
+                <svg class="brand-logo-svg h-12 w-auto overflow-visible" viewBox="0 0 330 108" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Casa dos Tecidos">
                     <text x="93" y="33" fill="#373A3C" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-weight="700" font-style="italic" font-size="25" letter-spacing="-0.6">Casa dos</text>
                     <text x="14" y="88" fill="#C92519" font-family="'Dancing Script', 'Playfair Display', Georgia, cursive" font-weight="700" font-size="78" letter-spacing="-1">Tecidos</text>
                     <path d="M150 47 L160 44 L158 51 L148 54 Z" fill="#D1D5DB" />
@@ -819,12 +754,60 @@
                         <circle cx="45" cy="46" r="4.2" fill="none" stroke="#22252A" stroke-width="1.3"/>
                     </g>
                 </svg>
+                    </a>
+                    <p class="text-sm text-mutedSlate leading-relaxed max-w-xs">Tecidos para alta costura, alfaiataria e decoração, com corte sob medida e atendimento consultivo na região do Baixo Amazonas.</p>
+                    <div class="flex items-center gap-2.5">
+                        <a id="footer-instagram-link" href="https://www.instagram.com/casadostecidos_juruti/" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram da Casa dos Tecidos">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                        </a>
+                        <a id="footer-whatsapp-link" href="https://wa.me/5593991609461" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp da Casa dos Tecidos">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 01-4.82-1.32l-.35-.21-3.58.94.96-3.49-.23-.36a9.43 9.43 0 01-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.91.99 6.7 2.78a9.41 9.41 0 012.77 6.7c0 5.23-4.25 9.47-9.47 9.47zM20.1 3.89A11.32 11.32 0 0012.04.55C5.76.55.65 5.66.65 11.94c0 2.01.52 3.97 1.52 5.7L.55 23.45l5.94-1.56a11.36 11.36 0 005.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2" data-reveal style="--reveal-delay: 80ms">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-inkBlack mb-4">Navegue</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#catalogo" class="footer-link">Catálogo</a></li>
+                        <li><a href="#provador-compose" class="footer-link">Provador Composê</a></li>
+                        <li><a href="#inspiracoes" class="footer-link">Inspirações</a></li>
+                        <li><a href="#bandeira-atelier" class="footer-link">Kit de Amostras</a></li>
+                        <li><a href="#calculadora" class="footer-link">Calculadora</a></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3" data-reveal style="--reveal-delay: 160ms">
+                    <h3 class="text-xs font-bold uppercase tracking-widest text-inkBlack mb-4">Atendimento</h3>
+                    <ul class="space-y-3 text-sm text-mutedSlate">
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-crimsonPrimary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span id="footer-address-text">Tv. Raimundo Emídio — Santarém / Juruti</span></li>
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-crimsonPrimary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span id="footer-hours-text">Funcionando de Segunda a Sábado</span></li>
+                        <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-crimsonPrimary shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg><span id="footer-phone-text">(93) 99160-9461</span></li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-3" data-reveal style="--reveal-delay: 240ms">
+                    <div class="p-6 rounded-3xl bg-inkBlack text-pureWhite space-y-3 relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-28 h-28 rounded-full bg-crimsonPrimary/40 blur-2xl" aria-hidden="true"></div>
+                        <h3 class="font-serif text-xl font-bold relative">Tem um projeto em mente?</h3>
+                        <p class="text-xs text-pureWhite/70 relative">Fale com a nossa equipe e receba orientação sobre tecido, cor e metragem.</p>
+                        <a href="#contato" class="btn-shine relative inline-flex items-center gap-2 bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">Pedir orçamento <span aria-hidden="true">&rarr;</span></a>
+                    </div>
+                </div>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-mutedSlate">
-                <span>&copy; 2026 Casa dos Tecidos (<span id="footer-insta-text">@casadostecidos_juruti</span>). Todos os direitos reservados.</span>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-mutedSlate">
+                <span>&copy; <span id="footer-year">2026</span> Casa dos Tecidos (<span id="footer-insta-text">@casadostecidos_juruti</span>). Todos os direitos reservados.</span>
+                <a href="#inicio" class="footer-link">Voltar ao topo &uarr;</a>
             </div>
         </div>
     </footer>
+
+    <!-- Botão voltar ao topo -->
+    <a href="#inicio" id="back-to-top" class="back-to-top" aria-label="Voltar ao topo">
+        <svg class="ring" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="22"/></svg>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </a>
 
     <!-- Modal de Login / Acesso ao Painel Administrativo -->
     <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBlack/60 backdrop-blur-xs">
