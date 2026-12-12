@@ -5,6 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Casa dos Tecidos | Alta Costura, Alfaiataria &amp; Decoração</title>
 
+    <!-- SEO -->
+    <meta name="description" content="Casa dos Tecidos em Juruti e Santarém (PA): tecidos para alta costura, alfaiataria e decoração. Corte a partir de 0,5 m, cartela de cores, calculadora de metragem e orçamento pelo WhatsApp. Enviamos para cidades vizinhas." />
+    <meta name="theme-color" content="#C92519" />
+    <!-- Ajuste o domínio abaixo se o site for publicado em outro endereço -->
+    <link rel="canonical" href="https://casadostecidosjuruti.vercel.app/" />
+
+    <!-- Open Graph / prévia de link no WhatsApp, Instagram e Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Casa dos Tecidos" />
+    <meta property="og:title" content="Casa dos Tecidos | Alta Costura, Alfaiataria &amp; Decoração" />
+    <meta property="og:description" content="Tecidos nobres com corte a partir de 0,5 m. Monte seu orçamento online e envie pelo WhatsApp." />
+    <meta property="og:url" content="https://casadostecidosjuruti.vercel.app/" />
+    <meta property="og:image" content="https://casadostecidosjuruti.vercel.app/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo Casa dos Tecidos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Ícones -->
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+
+    <!-- Dados estruturados (Google: loja local) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Casa dos Tecidos",
+        "description": "Tecidos para alta costura, alfaiataria e decoração, com corte sob medida a partir de 0,5 m.",
+        "url": "https://casadostecidosjuruti.vercel.app/",
+        "image": "https://casadostecidosjuruti.vercel.app/img/og-image.jpg",
+        "logo": "https://casadostecidosjuruti.vercel.app/img/logo.webp",
+        "telephone": "+55 93 99160-9461",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tv. Raimundo Emídio",
+            "addressLocality": "Juruti",
+            "addressRegion": "PA",
+            "addressCountry": "BR"
+        },
+        "areaServed": ["Juruti", "Santarém", "Óbidos", "Oriximiná", "Alenquer", "Monte Alegre"],
+        "sameAs": ["https://www.instagram.com/casadostecidos_juruti/"]
+    }
+    </script>
+
+    <!-- Gerador de QR Code (qrcode-generator, MIT) -->
+    <script src="js/qrcode.js" defer></script>
+
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans + Dancing Script -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -708,23 +757,23 @@
                 <!-- Coluna Formulário Rápido -->
                 <div class="lg:col-span-6 bg-pureWhite text-charcoal p-8 sm:p-12 border-t lg:border-t-0 lg:border-l border-neutralBorder">
                     <h3 class="font-serif text-2xl font-bold text-inkBlack mb-2">Solicite Cotação ou Encomenda Especial</h3>
-                    <p class="text-xs text-mutedSlate mb-6">Preencha os dados abaixo para falar diretamente com nossa equipe.</p>
+                    <p class="text-xs text-mutedSlate mb-6">Preencha os dados abaixo e sua mensagem segue direto para o nosso WhatsApp.</p>
 
                     <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-inkBlack mb-1.5">Seu Nome</label>
-                                <input type="text" required placeholder="Ex: Maria Clara" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
+                                <label for="contact-name" class="block text-xs font-bold text-inkBlack mb-1.5">Seu Nome</label>
+                                <input id="contact-name" name="nome" type="text" required autocomplete="name" placeholder="Ex: Maria Clara" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-inkBlack mb-1.5">WhatsApp</label>
-                                <input type="tel" required placeholder="(93) 99160-9461" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
+                                <label for="contact-phone" class="block text-xs font-bold text-inkBlack mb-1.5">WhatsApp</label>
+                                <input id="contact-phone" name="whatsapp" type="tel" required autocomplete="tel" placeholder="(93) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-inkBlack mb-1.5">Finalidade do Projeto</label>
-                            <select class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary">
+                            <label for="contact-purpose" class="block text-xs font-bold text-inkBlack mb-1.5">Finalidade do Projeto</label>
+                            <select id="contact-purpose" name="finalidade" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary">
                                 <option>Moda Festa / Noiva / Alta Costura</option>
                                 <option>Alfaiataria / Moda Casual</option>
                                 <option>Decoração / Cortinas / Estofados</option>
@@ -733,13 +782,14 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-inkBlack mb-1.5">Detalhes do Pedido</label>
-                            <textarea rows="3" required placeholder="Informe os tecidos, cores ou metragem aproximada..." class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary"></textarea>
+                            <label for="contact-details" class="block text-xs font-bold text-inkBlack mb-1.5">Detalhes do Pedido</label>
+                            <textarea id="contact-details" name="detalhes" rows="3" required placeholder="Informe os tecidos, cores ou metragem aproximada..." class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary"></textarea>
                         </div>
 
                         <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-bold text-sm shadow-crimson transition-all">
-                            Enviar Mensagem para a Equipe
+                            Enviar Mensagem pelo WhatsApp
                         </button>
+                        <p class="text-[11px] text-mutedSlate text-center">Ao enviar, o WhatsApp abre com sua mensagem pronta. É só tocar em enviar.</p>
                     </form>
                 </div>
             </div>
@@ -1059,6 +1109,43 @@
                                 <button type="button" onclick="resetCustomMascot()" class="px-4 py-2 rounded-full bg-pureWhite border border-neutralBorder text-charcoal font-bold hover:border-crimsonPrimary">
                                     Restaurar Mascote Padrão
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 7: QR CODE & LINKS PARA BIO -->
+                <div id="admin-panel-qrcode" class="hidden space-y-6 text-xs">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-softSurface p-5 rounded-2xl border border-neutralBorder">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-serif text-lg font-bold text-inkBlack">QR Code para Balcão &amp; Bio do Instagram</h4>
+                                <p class="text-mutedSlate mt-1">Gere um QR Code que abre o catálogo completo ou já filtrado por categoria. Teste com a câmera do celular antes de imprimir.</p>
+                            </div>
+                            <div>
+                                <label for="admin-qr-base-url" class="block font-bold text-inkBlack mb-1">Endereço do site</label>
+                                <input id="admin-qr-base-url" type="url" oninput="updateQrCodeGenerator()" placeholder="https://seusite.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-qr-category" class="block font-bold text-inkBlack mb-1">Destino do QR Code</label>
+                                <select id="admin-qr-category" onchange="updateQrCodeGenerator()" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></select>
+                            </div>
+                            <div>
+                                <label for="admin-qr-generated-link" class="block font-bold text-inkBlack mb-1">Link gerado</label>
+                                <div class="flex gap-2">
+                                    <input id="admin-qr-generated-link" type="text" readonly class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder text-mutedSlate" />
+                                    <button type="button" onclick="copyGeneratedBioLink()" class="px-4 py-2 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shrink-0">Copiar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="p-3 bg-pureWhite rounded-2xl border border-neutralBorder">
+                                <canvas id="admin-qr-canvas" width="600" height="600" class="block w-[220px] h-[220px] sm:w-[260px] sm:h-[260px]" aria-label="QR Code do catálogo"></canvas>
+                            </div>
+                            <p id="admin-qr-caption" class="font-bold text-inkBlack text-center">Catálogo Digital Completo &amp; Orçamento</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <button type="button" onclick="downloadQrCodePng()" class="px-4 py-2 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark">Baixar PNG</button>
+                                <button type="button" onclick="printStoreCounterSign()" class="px-4 py-2 rounded-full bg-pureWhite border border-neutralBorder text-charcoal font-bold hover:border-crimsonPrimary hover:text-crimsonPrimary">Imprimir Placa de Balcão</button>
                             </div>
                         </div>
                     </div>
@@ -1997,8 +2084,8 @@
                 return;
             }
             const probe = new Image();
-            probe.onload = () => applyBrandLogoSource('logo.png');
-            probe.src = 'logo.png';
+            probe.onload = () => applyBrandLogoSource('img/logo.webp');
+            probe.src = 'img/logo.webp';
         }
 
         function applyBrandLogoSource(src) {
@@ -2038,8 +2125,8 @@
                 return;
             }
             const probe = new Image();
-            probe.onload = () => applyMascotSource('mascote.png');
-            probe.src = 'mascote.png';
+            probe.onload = () => applyMascotSource('img/mascote.webp');
+            probe.src = 'img/mascote.webp';
         }
 
         function applyMascotSource(src) {
@@ -3299,8 +3386,28 @@
 
         function handleContactSubmit(event) {
             event.preventDefault();
-            event.target.reset();
-            showToast('Solicitação recebida! Nossa equipe responderá em breve.');
+            const form = event.target;
+            const getVal = (id) => document.getElementById(id)?.value.trim() || '';
+            const name = getVal('contact-name');
+            const phone = getVal('contact-phone');
+            const purpose = getVal('contact-purpose');
+            const details = getVal('contact-details');
+
+            const message = encodeURIComponent(
+                `Olá, Casa dos Tecidos! Vim pelo site e gostaria de uma cotação.\n\n` +
+                `*Nome:* ${name}\n` +
+                `*WhatsApp:* ${phone}\n` +
+                `*Finalidade:* ${purpose}\n\n` +
+                `*Detalhes do pedido:*\n${details}`
+            );
+
+            const waPhone = (siteConfig.whatsappNumber || '5593991609461').replace(/\D/g, '');
+            const win = window.open(`https://wa.me/${waPhone}?text=${message}`, '_blank');
+            if (!win) {
+                window.location.href = `https://wa.me/${waPhone}?text=${message}`;
+            }
+            form.reset();
+            showToast('Abrindo o WhatsApp com sua mensagem...');
         }
 
         // 10. PAINEL ADMINISTRATIVO (CMS COMPLETO DA LOJA)
@@ -3398,72 +3505,66 @@
 
         function drawStylizedQrMatrix(canvasId, textData) {
             const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
+            if (!canvas) return false;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
+            if (!ctx) return false;
 
             const size = canvas.width;
-            const modules = 29;
-            const margin = 2;
-            const cell = size / (modules + margin * 2);
-
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, size, size);
 
-            let hash = 2166136261;
-            for (let i = 0; i < textData.length; i++) {
-                hash ^= textData.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-
-            function isFinderArea(r, c) {
-                return (r < 7 && c < 7) || (r < 7 && c >= modules - 7) || (r >= modules - 7 && c < 7);
-            }
-
-            function drawFinder(startR, startC) {
-                ctx.fillStyle = '#111827';
-                ctx.fillRect((startC + margin) * cell, (startR + margin) * cell, 7 * cell, 7 * cell);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect((startC + margin + 1) * cell, (startR + margin + 1) * cell, 5 * cell, 5 * cell);
+            if (typeof qrcode !== 'function') {
                 ctx.fillStyle = '#C92519';
-                ctx.fillRect((startC + margin + 2) * cell, (startR + margin + 2) * cell, 3 * cell, 3 * cell);
+                ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Gerador de QR indisponível', size / 2, size / 2);
+                return false;
             }
 
-            drawFinder(0, 0);
-            drawFinder(0, modules - 7);
-            drawFinder(modules - 7, 0);
+            // QR Code real (nível de correção H = até 30% de dano), lido por qualquer câmera.
+            const qr = qrcode(0, 'H');
+            qr.addData(textData, 'Byte');
+            qr.make();
+
+            const modules = qr.getModuleCount();
+            const quietZone = 4; // margem branca exigida pela norma
+            const cell = Math.floor(size / (modules + quietZone * 2));
+            const offset = Math.floor((size - cell * modules) / 2);
+
+            const isFinderCenter = (r, c) => {
+                const inside = (r0, c0) => r >= r0 + 2 && r <= r0 + 4 && c >= c0 + 2 && c <= c0 + 4;
+                return inside(0, 0) || inside(0, modules - 7) || inside(modules - 7, 0);
+            };
 
             for (let r = 0; r < modules; r++) {
                 for (let c = 0; c < modules; c++) {
-                    if (isFinderArea(r, c)) continue;
-                    if ((r === 6 || c === 6) && (r + c) % 2 === 0) {
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell * 0.92, cell * 0.92);
-                        continue;
-                    }
-                    if (r >= 11 && r <= 17 && c >= 11 && c <= 17) continue;
-
-                    const seed = Math.abs(Math.sin((r * 37 + c * 91 + hash) * 0.173));
-                    if (seed > 0.48) {
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell * 0.92, cell * 0.92);
-                    }
+                    if (!qr.isDark(r, c)) continue;
+                    ctx.fillStyle = isFinderCenter(r, c) ? '#C92519' : '#111827';
+                    ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
                 }
             }
 
-            // Selo central da loja no QR Code
-            const centerBox = 7 * cell;
-            const centerPos = (size - centerBox) / 2;
+            // Selo central da loja: cobre ~4% da área, bem abaixo da tolerância do nível H.
+            const badge = Math.round(cell * modules * 0.2);
+            const badgePos = Math.round((size - badge) / 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(badgePos - cell / 2, badgePos - cell / 2, badge + cell, badge + cell);
             ctx.fillStyle = '#C92519';
             ctx.beginPath();
-            ctx.roundRect(centerPos, centerPos, centerBox, centerBox, 6);
+            if (ctx.roundRect) {
+                ctx.roundRect(badgePos, badgePos, badge, badge, Math.max(3, badge * 0.18));
+            } else {
+                ctx.rect(badgePos, badgePos, badge, badge);
+            }
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+            ctx.font = `bold ${Math.round(badge * 0.42)}px "Plus Jakarta Sans", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('CT', size / 2, size / 2 + 1);
+            return true;
         }
 
         function copyGeneratedBioLink() {
