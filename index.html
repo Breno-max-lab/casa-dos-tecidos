@@ -5,6 +5,55 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Casa dos Tecidos | Alta Costura, Alfaiataria &amp; Decoração</title>
 
+    <!-- SEO -->
+    <meta name="description" content="Casa dos Tecidos em Juruti e Santarém (PA): tecidos para alta costura, alfaiataria e decoração. Corte a partir de 0,5 m, cartela de cores, calculadora de metragem e orçamento pelo WhatsApp. Enviamos para cidades vizinhas." />
+    <meta name="theme-color" content="#C92519" />
+    <!-- Ajuste o domínio abaixo se o site for publicado em outro endereço -->
+    <link rel="canonical" href="https://casa-dos-tecidos.onrender.com/" />
+
+    <!-- Open Graph / prévia de link no WhatsApp, Instagram e Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Casa dos Tecidos" />
+    <meta property="og:title" content="Casa dos Tecidos | Alta Costura, Alfaiataria &amp; Decoração" />
+    <meta property="og:description" content="Tecidos nobres com corte a partir de 0,5 m. Monte seu orçamento online e envie pelo WhatsApp." />
+    <meta property="og:url" content="https://casa-dos-tecidos.onrender.com/" />
+    <meta property="og:image" content="https://casa-dos-tecidos.onrender.com/img/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logotipo Casa dos Tecidos" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Ícones -->
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png" />
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
+
+    <!-- Dados estruturados (Google: loja local) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Store",
+        "name": "Casa dos Tecidos",
+        "description": "Tecidos para alta costura, alfaiataria e decoração, com corte sob medida a partir de 0,5 m.",
+        "url": "https://casa-dos-tecidos.onrender.com/",
+        "image": "https://casa-dos-tecidos.onrender.com/img/og-image.jpg",
+        "logo": "https://casa-dos-tecidos.onrender.com/img/logo.webp",
+        "telephone": "+55 93 99160-9461",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Tv. Raimundo Emídio",
+            "addressLocality": "Juruti",
+            "addressRegion": "PA",
+            "addressCountry": "BR"
+        },
+        "areaServed": ["Juruti", "Santarém", "Óbidos", "Oriximiná", "Alenquer", "Monte Alegre"],
+        "sameAs": ["https://www.instagram.com/casadostecidos_juruti/"]
+    }
+    </script>
+
+    <!-- Gerador de QR Code (qrcode-generator, MIT) -->
+    <script src="js/qrcode.js" defer></script>
+
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans + Dancing Script -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -708,23 +757,23 @@
                 <!-- Coluna Formulário Rápido -->
                 <div class="lg:col-span-6 bg-pureWhite text-charcoal p-8 sm:p-12 border-t lg:border-t-0 lg:border-l border-neutralBorder">
                     <h3 class="font-serif text-2xl font-bold text-inkBlack mb-2">Solicite Cotação ou Encomenda Especial</h3>
-                    <p class="text-xs text-mutedSlate mb-6">Preencha os dados abaixo para falar diretamente com nossa equipe.</p>
+                    <p class="text-xs text-mutedSlate mb-6">Preencha os dados abaixo e sua mensagem segue direto para o nosso WhatsApp.</p>
 
                     <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block text-xs font-bold text-inkBlack mb-1.5">Seu Nome</label>
-                                <input type="text" required placeholder="Ex: Maria Clara" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
+                                <label for="contact-name" class="block text-xs font-bold text-inkBlack mb-1.5">Seu Nome</label>
+                                <input id="contact-name" name="nome" type="text" required autocomplete="name" placeholder="Ex: Maria Clara" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-inkBlack mb-1.5">WhatsApp</label>
-                                <input type="tel" required placeholder="(93) 99160-9461" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
+                                <label for="contact-phone" class="block text-xs font-bold text-inkBlack mb-1.5">WhatsApp</label>
+                                <input id="contact-phone" name="whatsapp" type="tel" required autocomplete="tel" placeholder="(93) 99999-9999" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-inkBlack mb-1.5">Finalidade do Projeto</label>
-                            <select class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary">
+                            <label for="contact-purpose" class="block text-xs font-bold text-inkBlack mb-1.5">Finalidade do Projeto</label>
+                            <select id="contact-purpose" name="finalidade" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary">
                                 <option>Moda Festa / Noiva / Alta Costura</option>
                                 <option>Alfaiataria / Moda Casual</option>
                                 <option>Decoração / Cortinas / Estofados</option>
@@ -733,13 +782,14 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-inkBlack mb-1.5">Detalhes do Pedido</label>
-                            <textarea rows="3" required placeholder="Informe os tecidos, cores ou metragem aproximada..." class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary"></textarea>
+                            <label for="contact-details" class="block text-xs font-bold text-inkBlack mb-1.5">Detalhes do Pedido</label>
+                            <textarea id="contact-details" name="detalhes" rows="3" required placeholder="Informe os tecidos, cores ou metragem aproximada..." class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary"></textarea>
                         </div>
 
                         <button type="submit" class="w-full py-3.5 px-6 rounded-full bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-bold text-sm shadow-crimson transition-all">
-                            Enviar Mensagem para a Equipe
+                            Enviar Mensagem pelo WhatsApp
                         </button>
+                        <p class="text-[11px] text-mutedSlate text-center">Ao enviar, o WhatsApp abre com sua mensagem pronta. É só tocar em enviar.</p>
                     </form>
                 </div>
             </div>
@@ -1017,6 +1067,51 @@
 
                 <!-- ABA 3: TOPO, LOGO & SEÇÃO PRINCIPAL -->
                 <div id="admin-panel-hero" class="hidden space-y-6 text-xs">
+                    <form onsubmit="saveAdminHeroSettings(event)" class="bg-softSurface p-5 sm:p-6 rounded-2xl border border-neutralBorder space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-inkBlack">Textos do Topo do Site</h4>
+                            <p class="text-mutedSlate mt-1">Faixa de aviso, título principal e selos exibidos na primeira tela.</p>
+                        </div>
+                            <div>
+                                <label for="admin-hero-announcement" class="block font-bold text-inkBlack mb-1">Faixa de aviso (barra vermelha no topo)</label>
+                                <input id="admin-hero-announcement" type="text"  placeholder="Ex: Corte sob medida a partir de 0,5m" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="admin-hero-badge" class="block font-bold text-inkBlack mb-1">Selo acima do título</label>
+                                <input id="admin-hero-badge" type="text"  placeholder="Ex: Tradição Têxtil &amp; Alta Costura" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-hero-title" class="block font-bold text-inkBlack mb-1">Título principal</label>
+                                <input id="admin-hero-title" type="text"  placeholder="Ex: A Arte de Vestir e Decorar" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" /><p class="text-mutedSlate mt-1">Para destacar uma palavra em vermelho itálico: &lt;span class="italic text-crimsonPrimary"&gt;Palavra&lt;/span&gt;</p>
+                            </div>
+                        </div>
+                            <div>
+                                <label for="admin-hero-subtitle" class="block font-bold text-inkBlack mb-1">Subtítulo</label>
+                                <textarea id="admin-hero-subtitle" rows="3" placeholder="" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></textarea>
+                            </div>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div>
+                                <label for="admin-seal1-badge" class="block font-bold text-inkBlack mb-1">Selo 1 — número</label>
+                                <input id="admin-seal1-badge" type="text"  placeholder="Ex: +500" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-seal1-text" class="block font-bold text-inkBlack mb-1">Selo 1 — texto</label>
+                                <input id="admin-seal1-text" type="text"  placeholder="Ex: Padrões em Estoque" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-seal2-text" class="block font-bold text-inkBlack mb-1">Selo 2 — texto</label>
+                                <input id="admin-seal2-text" type="text"  placeholder="Ex: Corte a partir de 0,5m" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-seal3-text" class="block font-bold text-inkBlack mb-1">Selo 3 — texto</label>
+                                <input id="admin-seal3-text" type="text"  placeholder="Ex: Envio para cidades vizinhas" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shadow-crimson">Salvar Textos do Topo</button>
+                        </div>
+                    </form>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-softSurface p-5 rounded-2xl border border-neutralBorder">
                         <div class="space-y-3">
                             <h4 class="font-serif text-lg font-bold text-inkBlack">Logotipo da Loja</h4>
@@ -1059,6 +1154,157 @@
                                 <button type="button" onclick="resetCustomMascot()" class="px-4 py-2 rounded-full bg-pureWhite border border-neutralBorder text-charcoal font-bold hover:border-crimsonPrimary">
                                     Restaurar Mascote Padrão
                                 </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 4: SOBRE NÓS & DIFERENCIAIS -->
+                <div id="admin-panel-diferenciais" class="hidden space-y-6 text-xs">
+                    <form onsubmit="saveAdminAboutSettings(event)" class="bg-softSurface p-5 sm:p-6 rounded-2xl border border-neutralBorder space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-inkBlack">Sobre Nós &amp; Diferenciais</h4>
+                            <p class="text-mutedSlate mt-1">Título, texto de apresentação e os 4 cartões de diferenciais da seção "Sobre".</p>
+                        </div>
+                            <div>
+                                <label for="admin-about-title" class="block font-bold text-inkBlack mb-1">Título da seção</label>
+                                <input id="admin-about-title" type="text"  placeholder="Ex: Por que escolher a Casa dos Tecidos?" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-about-subtitle" class="block font-bold text-inkBlack mb-1">Texto de apresentação</label>
+                                <textarea id="admin-about-subtitle" rows="3" placeholder="" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></textarea>
+                            </div>
+                        <div id="admin-pillars-inputs" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shadow-crimson">Salvar Diferenciais</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ABA 5: FRETES & ENTREGAS -->
+                <div id="admin-panel-fretes" class="hidden space-y-6 text-xs">
+                    <form onsubmit="saveAdminShippingSettings(event)" class="bg-softSurface p-5 sm:p-6 rounded-2xl border border-neutralBorder space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-inkBlack">Fretes &amp; Entregas</h4>
+                            <p class="text-mutedSlate mt-1">Valores usados no carrinho para calcular o total do orçamento.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label for="admin-ship-local-center" class="block font-bold text-inkBlack mb-1">Entrega local — Centro (R$)</label>
+                                <input id="admin-ship-local-center" type="number" step="0.01" min="0" placeholder="8.00" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-ship-local-neighborhood" class="block font-bold text-inkBlack mb-1">Entrega local — Bairros (R$)</label>
+                                <input id="admin-ship-local-neighborhood" type="number" step="0.01" min="0" placeholder="14.00" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-ship-free-min" class="block font-bold text-inkBlack mb-1">Frete local grátis a partir de (R$)</label>
+                                <input id="admin-ship-free-min" type="number" step="0.01" min="0" placeholder="180.00" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" /><p class="text-mutedSlate mt-1">Use 0 para desativar o frete grátis.</p>
+                            </div>
+                        </div>
+                            <div>
+                                <label for="admin-ship-cities-table" class="block font-bold text-inkBlack mb-1">Cidades para envio (uma por linha, no formato Nome:Valor)</label>
+                                <textarea id="admin-ship-cities-table" rows="9" placeholder="Juruti — PA (Barco):25.00" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></textarea><p class="text-mutedSlate mt-1">As cidades aparecem nessa ordem na lista do carrinho. Use ponto ou vírgula nos centavos.</p>
+                            </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shadow-crimson">Salvar Fretes</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- ABA 6: CONTATO, WHATSAPP & SENHA -->
+                <div id="admin-panel-contato" class="hidden space-y-6 text-xs">
+                    <form onsubmit="saveAdminContactSettings(event)" class="bg-softSurface p-5 sm:p-6 rounded-2xl border border-neutralBorder space-y-4">
+                        <div>
+                            <h4 class="font-serif text-lg font-bold text-inkBlack">Contato &amp; WhatsApp</h4>
+                            <p class="text-mutedSlate mt-1">O número de WhatsApp recebe os pedidos do carrinho e as mensagens do formulário de contato.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label for="admin-contact-whatsapp" class="block font-bold text-inkBlack mb-1">WhatsApp para pedidos (com DDI e DDD, só números)</label>
+                                <input id="admin-contact-whatsapp" type="tel" inputmode="numeric" pattern="[0-9]{12,13}" required placeholder="5593991609461" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" /><p class="text-mutedSlate mt-1">Ex: 55 (Brasil) + 93 (DDD) + número.</p>
+                            </div>
+                            <div>
+                                <label for="admin-contact-phone-display" class="block font-bold text-inkBlack mb-1">Telefone exibido no site</label>
+                                <input id="admin-contact-phone-display" type="text"  placeholder="(93) 99160-9461" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-contact-instagram" class="block font-bold text-inkBlack mb-1">Instagram</label>
+                                <input id="admin-contact-instagram" type="text"  placeholder="@casadostecidos_juruti" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-contact-address" class="block font-bold text-inkBlack mb-1">Endereço</label>
+                                <input id="admin-contact-address" type="text"  placeholder="Tv. Raimundo Emídio — Juruti" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-contact-hours" class="block font-bold text-inkBlack mb-1">Horário de funcionamento</label>
+                                <input id="admin-contact-hours" type="text"  placeholder="Segunda a Sábado" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-contact-shipping" class="block font-bold text-inkBlack mb-1">Texto sobre envios</label>
+                                <input id="admin-contact-shipping" type="text"  placeholder="Enviamos para cidades vizinhas" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                        </div>
+                            <div>
+                                <label for="admin-contact-title" class="block font-bold text-inkBlack mb-1">Título da seção de contato</label>
+                                <input id="admin-contact-title" type="text"  placeholder="Visite nossa loja física..." class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-contact-desc" class="block font-bold text-inkBlack mb-1">Texto da seção de contato</label>
+                                <textarea id="admin-contact-desc" rows="3" placeholder="" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></textarea>
+                            </div>
+                        <div class="pt-4 border-t border-neutralBorder">
+                            <div>
+                                <label for="admin-new-password" class="block font-bold text-inkBlack mb-1">Nova senha do painel (deixe em branco para manter a atual)</label>
+                                <input id="admin-new-password" type="password" autocomplete="new-password" minlength="6" placeholder="Nova senha" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" /><p class="text-mutedSlate mt-1">Mínimo de 6 caracteres. A senha fica salva apenas neste navegador.</p>
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-5 py-2.5 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shadow-crimson">Salvar Contato</button>
+                        </div>
+                    </form>
+
+                    <div class="p-5 rounded-2xl border border-crimsonPrimary/40 bg-crimsonLight flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h4 class="font-serif text-base font-bold text-crimsonDark">Restaurar dados originais</h4>
+                            <p class="text-mutedSlate">Apaga tecidos, inspirações e textos editados neste navegador. Exporte um backup antes.</p>
+                        </div>
+                        <button type="button" onclick="if (confirm('Tem certeza? Todas as edições feitas neste navegador serão apagadas.')) resetAllCmsToDefault()" class="px-4 py-2 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary font-bold hover:bg-crimsonPrimary hover:text-pureWhite">Restaurar Padrão</button>
+                    </div>
+                </div>
+
+                <!-- ABA 7: QR CODE & LINKS PARA BIO -->
+                <div id="admin-panel-qrcode" class="hidden space-y-6 text-xs">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-softSurface p-5 rounded-2xl border border-neutralBorder">
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-serif text-lg font-bold text-inkBlack">QR Code para Balcão &amp; Bio do Instagram</h4>
+                                <p class="text-mutedSlate mt-1">Gere um QR Code que abre o catálogo completo ou já filtrado por categoria. Teste com a câmera do celular antes de imprimir.</p>
+                            </div>
+                            <div>
+                                <label for="admin-qr-base-url" class="block font-bold text-inkBlack mb-1">Endereço do site</label>
+                                <input id="admin-qr-base-url" type="url" oninput="updateQrCodeGenerator()" placeholder="https://seusite.com.br" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" />
+                            </div>
+                            <div>
+                                <label for="admin-qr-category" class="block font-bold text-inkBlack mb-1">Destino do QR Code</label>
+                                <select id="admin-qr-category" onchange="updateQrCodeGenerator()" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></select>
+                            </div>
+                            <div>
+                                <label for="admin-qr-generated-link" class="block font-bold text-inkBlack mb-1">Link gerado</label>
+                                <div class="flex gap-2">
+                                    <input id="admin-qr-generated-link" type="text" readonly class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder text-mutedSlate" />
+                                    <button type="button" onclick="copyGeneratedBioLink()" class="px-4 py-2 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark shrink-0">Copiar</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center gap-3">
+                            <div class="p-3 bg-pureWhite rounded-2xl border border-neutralBorder">
+                                <canvas id="admin-qr-canvas" width="600" height="600" class="block w-[220px] h-[220px] sm:w-[260px] sm:h-[260px]" aria-label="QR Code do catálogo"></canvas>
+                            </div>
+                            <p id="admin-qr-caption" class="font-bold text-inkBlack text-center">Catálogo Digital Completo &amp; Orçamento</p>
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <button type="button" onclick="downloadQrCodePng()" class="px-4 py-2 rounded-full bg-crimsonPrimary text-pureWhite font-bold hover:bg-crimsonDark">Baixar PNG</button>
+                                <button type="button" onclick="printStoreCounterSign()" class="px-4 py-2 rounded-full bg-pureWhite border border-neutralBorder text-charcoal font-bold hover:border-crimsonPrimary hover:text-crimsonPrimary">Imprimir Placa de Balcão</button>
                             </div>
                         </div>
                     </div>
@@ -1997,8 +2243,8 @@
                 return;
             }
             const probe = new Image();
-            probe.onload = () => applyBrandLogoSource('logo.png');
-            probe.src = 'logo.png';
+            probe.onload = () => applyBrandLogoSource('img/logo.webp');
+            probe.src = 'img/logo.webp';
         }
 
         function applyBrandLogoSource(src) {
@@ -2038,8 +2284,8 @@
                 return;
             }
             const probe = new Image();
-            probe.onload = () => applyMascotSource('mascote.png');
-            probe.src = 'mascote.png';
+            probe.onload = () => applyMascotSource('img/mascote.webp');
+            probe.src = 'img/mascote.webp';
         }
 
         function applyMascotSource(src) {
@@ -3299,8 +3545,28 @@
 
         function handleContactSubmit(event) {
             event.preventDefault();
-            event.target.reset();
-            showToast('Solicitação recebida! Nossa equipe responderá em breve.');
+            const form = event.target;
+            const getVal = (id) => document.getElementById(id)?.value.trim() || '';
+            const name = getVal('contact-name');
+            const phone = getVal('contact-phone');
+            const purpose = getVal('contact-purpose');
+            const details = getVal('contact-details');
+
+            const message = encodeURIComponent(
+                `Olá, Casa dos Tecidos! Vim pelo site e gostaria de uma cotação.\n\n` +
+                `*Nome:* ${name}\n` +
+                `*WhatsApp:* ${phone}\n` +
+                `*Finalidade:* ${purpose}\n\n` +
+                `*Detalhes do pedido:*\n${details}`
+            );
+
+            const waPhone = (siteConfig.whatsappNumber || '5593991609461').replace(/\D/g, '');
+            const win = window.open(`https://wa.me/${waPhone}?text=${message}`, '_blank');
+            if (!win) {
+                window.location.href = `https://wa.me/${waPhone}?text=${message}`;
+            }
+            form.reset();
+            showToast('Abrindo o WhatsApp com sua mensagem...');
         }
 
         // 10. PAINEL ADMINISTRATIVO (CMS COMPLETO DA LOJA)
@@ -3372,7 +3638,7 @@
 
             if (!urlInput.value) {
                 const currentHref = window.location.href.split('?')[0].split('#')[0];
-                urlInput.value = currentHref.startsWith('http') ? currentHref : 'https://casadostecidosjuruti.vercel.app';
+                urlInput.value = currentHref.startsWith('http') ? currentHref : 'https://casa-dos-tecidos.onrender.com';
             }
 
             const categories = ['Todos', ...new Set(fabricsCatalog.map(f => f.category))];
@@ -3384,7 +3650,7 @@
         }
 
         function updateQrCodeGenerator() {
-            const baseUrl = (document.getElementById('admin-qr-base-url')?.value.trim() || 'https://casadostecidosjuruti.vercel.app').replace(/\/$/, '');
+            const baseUrl = (document.getElementById('admin-qr-base-url')?.value.trim() || 'https://casa-dos-tecidos.onrender.com').replace(/\/$/, '');
             const cat = document.getElementById('admin-qr-category')?.value || '';
             const fullUrl = cat ? `${baseUrl}?categoria=${encodeURIComponent(cat)}#catalogo` : baseUrl;
 
@@ -3398,72 +3664,66 @@
 
         function drawStylizedQrMatrix(canvasId, textData) {
             const canvas = document.getElementById(canvasId);
-            if (!canvas) return;
+            if (!canvas) return false;
             const ctx = canvas.getContext('2d');
-            if (!ctx) return;
+            if (!ctx) return false;
 
             const size = canvas.width;
-            const modules = 29;
-            const margin = 2;
-            const cell = size / (modules + margin * 2);
-
             ctx.fillStyle = '#FFFFFF';
             ctx.fillRect(0, 0, size, size);
 
-            let hash = 2166136261;
-            for (let i = 0; i < textData.length; i++) {
-                hash ^= textData.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-
-            function isFinderArea(r, c) {
-                return (r < 7 && c < 7) || (r < 7 && c >= modules - 7) || (r >= modules - 7 && c < 7);
-            }
-
-            function drawFinder(startR, startC) {
-                ctx.fillStyle = '#111827';
-                ctx.fillRect((startC + margin) * cell, (startR + margin) * cell, 7 * cell, 7 * cell);
-                ctx.fillStyle = '#FFFFFF';
-                ctx.fillRect((startC + margin + 1) * cell, (startR + margin + 1) * cell, 5 * cell, 5 * cell);
+            if (typeof qrcode !== 'function') {
                 ctx.fillStyle = '#C92519';
-                ctx.fillRect((startC + margin + 2) * cell, (startR + margin + 2) * cell, 3 * cell, 3 * cell);
+                ctx.font = 'bold 13px "Plus Jakarta Sans", sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('Gerador de QR indisponível', size / 2, size / 2);
+                return false;
             }
 
-            drawFinder(0, 0);
-            drawFinder(0, modules - 7);
-            drawFinder(modules - 7, 0);
+            // QR Code real (nível de correção H = até 30% de dano), lido por qualquer câmera.
+            const qr = qrcode(0, 'H');
+            qr.addData(textData, 'Byte');
+            qr.make();
+
+            const modules = qr.getModuleCount();
+            const quietZone = 4; // margem branca exigida pela norma
+            const cell = Math.floor(size / (modules + quietZone * 2));
+            const offset = Math.floor((size - cell * modules) / 2);
+
+            const isFinderCenter = (r, c) => {
+                const inside = (r0, c0) => r >= r0 + 2 && r <= r0 + 4 && c >= c0 + 2 && c <= c0 + 4;
+                return inside(0, 0) || inside(0, modules - 7) || inside(modules - 7, 0);
+            };
 
             for (let r = 0; r < modules; r++) {
                 for (let c = 0; c < modules; c++) {
-                    if (isFinderArea(r, c)) continue;
-                    if ((r === 6 || c === 6) && (r + c) % 2 === 0) {
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell * 0.92, cell * 0.92);
-                        continue;
-                    }
-                    if (r >= 11 && r <= 17 && c >= 11 && c <= 17) continue;
-
-                    const seed = Math.abs(Math.sin((r * 37 + c * 91 + hash) * 0.173));
-                    if (seed > 0.48) {
-                        ctx.fillStyle = '#111827';
-                        ctx.fillRect((c + margin) * cell, (r + margin) * cell, cell * 0.92, cell * 0.92);
-                    }
+                    if (!qr.isDark(r, c)) continue;
+                    ctx.fillStyle = isFinderCenter(r, c) ? '#C92519' : '#111827';
+                    ctx.fillRect(offset + c * cell, offset + r * cell, cell, cell);
                 }
             }
 
-            // Selo central da loja no QR Code
-            const centerBox = 7 * cell;
-            const centerPos = (size - centerBox) / 2;
+            // Selo central da loja: cobre ~4% da área, bem abaixo da tolerância do nível H.
+            const badge = Math.round(cell * modules * 0.2);
+            const badgePos = Math.round((size - badge) / 2);
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(badgePos - cell / 2, badgePos - cell / 2, badge + cell, badge + cell);
             ctx.fillStyle = '#C92519';
             ctx.beginPath();
-            ctx.roundRect(centerPos, centerPos, centerBox, centerBox, 6);
+            if (ctx.roundRect) {
+                ctx.roundRect(badgePos, badgePos, badge, badge, Math.max(3, badge * 0.18));
+            } else {
+                ctx.rect(badgePos, badgePos, badge, badge);
+            }
             ctx.fill();
 
             ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+            ctx.font = `bold ${Math.round(badge * 0.42)}px "Plus Jakarta Sans", sans-serif`;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText('CT', size / 2, size / 2 + 1);
+            return true;
         }
 
         function copyGeneratedBioLink() {
@@ -3535,8 +3795,8 @@
                 pillarsContainer.innerHTML = siteConfig.pillars.map((p, idx) => `
                     <div class="p-3.5 rounded-xl bg-pureWhite border border-neutralBorder space-y-2">
                         <span class="text-[10px] font-bold uppercase text-crimsonPrimary">Diferencial #${idx + 1}</span>
-                        <input id="admin-pillar-title-${idx}" type="text" value="${p.title.replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-lg border border-neutralBorder font-semibold" />
-                        <textarea id="admin-pillar-desc-${idx}" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-neutralBorder">${p.desc}</textarea>
+                        <input id="admin-pillar-title-${idx}" type="text" value="${String(p.title).replace(/&/g, '&amp;').replace(/"/g, '&quot;')}" class="w-full px-3 py-1.5 rounded-lg border border-neutralBorder font-semibold" />
+                        <textarea id="admin-pillar-desc-${idx}" rows="2" class="w-full px-3 py-1.5 rounded-lg border border-neutralBorder">${String(p.desc).replace(/&/g, '&amp;').replace(/</g, '&lt;')}</textarea>
                     </div>
                 `).join('');
             }
