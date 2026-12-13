@@ -23,7 +23,7 @@ HTML · Tailwind CSS · JavaScript puro · Google Gemini API (opcional)
 Não há build. Basta abrir `index.html` ou servir a pasta:
 
 ```bash
-git clone https://github.com/Breno-max-lab/casa-dos-tecidos.git
+git clone https://github.com/erik-breno/casa-dos-tecidos.git
 cd casa-dos-tecidos
 python -m http.server 8080
 ```
