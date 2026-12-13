@@ -1,0 +1,12 @@
+{
+  "name": "casa-dos-tecidos",
+  "private": true,
+  "description": "Site da Casa dos Tecidos (Juruti/Santarém - PA)",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --minify",
+    "watch:css": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.19"
+  }
+}
