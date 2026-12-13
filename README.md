@@ -1,6 +1,6 @@
 # 🧵 Casa dos Tecidos
 
-> Site institucional e catálogo para uma loja de tecidos em Juruti e Santarém (PA).
+> Site institucional e catálogo para uma loja de tecidos em Juruti (PA), com envio para Santarém e cidades vizinhas.
 > **Projeto freelance** entregue para cliente real.
 
 ## Destaques
