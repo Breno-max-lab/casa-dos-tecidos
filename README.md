@@ -9,7 +9,7 @@
 - **Provador de combinações (composê)** para testar tecidos juntos.
 - **Calculadora de metragem** para peças de costura e decoração.
 - **Lista de orçamento** enviada direto pelo **WhatsApp** da loja.
-- **Painel do lojista** para gerenciar tecidos e galeria sem editar código (dados salvos no navegador).
+- **Painel do lojista** para gerenciar tecidos, galeria, textos e fretes sem editar código, com dados publicados para todos via **Supabase** (ou salvos só no navegador, se o Supabase não estiver configurado).
 - **Assistente "Carretel"** com IA (Gemini) e respostas de reserva quando a API não está disponível.
 - **QR Code** para divulgação no ponto físico.
 - SEO e compartilhamento: meta description, Open Graph e ícones.
@@ -17,7 +17,7 @@
 
 ## Tecnologias
 
-HTML · Tailwind CSS (compilado) · JavaScript puro · Google Gemini API (opcional)
+HTML · Tailwind CSS (compilado) · JavaScript puro · Supabase (banco, login e imagens) · Google Gemini API (opcional)
 
 ## Como rodar
 
@@ -39,6 +39,10 @@ python -m http.server 8080
 | `tailwind.config.js` | Cores, fontes e sombras da marca |
 | `js/interacoes.js` | Animações e interatividade |
 | `js/qrcode.js` | Biblioteca de QR Code (qrcode-generator, MIT) |
+| `js/supabase-config.js` | Endereço e chave pública do projeto Supabase |
+| `js/nuvem.js` | Leitura e gravação dos dados do painel no Supabase |
+| `js/vendor/supabase.js` | Biblioteca oficial do Supabase (carregada só no painel admin) |
+| `supabase/setup.sql` | Cria tabela, regras de segurança e pasta de imagens no Supabase |
 | `img/` | Logo, mascote, ícones e imagem de prévia de links |
 
 ## Editando o visual
@@ -51,6 +55,24 @@ npm run build:css
 ```
 
 `npm run watch:css` recompila automaticamente durante o desenvolvimento.
+
+## Painel admin online (Supabase)
+
+Com o Supabase configurado, o que o lojista edita no painel (tecidos, fotos, textos, fretes, contato) fica visível para **todos os visitantes** na hora. Sem configuração, o painel continua funcionando só no navegador de quem editou.
+
+**1. Criar o projeto** — em [supabase.com](https://supabase.com), crie uma conta gratuita e um novo projeto (região *South America (São Paulo)*).
+
+**2. Criar o usuário do lojista** — *Authentication → Users → Add user → Create new user*: informe e-mail e senha e marque *Auto Confirm User*.
+
+**3. Bloquear cadastros públicos** — *Authentication → Sign In / Providers*: desative *Allow new users to sign up*.
+
+**4. Rodar o script** — *SQL Editor → New query*: cole o conteúdo de `supabase/setup.sql`, troque `troque-pelo-seu-email@exemplo.com` pelo e-mail do passo 2 e clique em *Run*.
+
+**5. Conectar o site** — *Project Settings → API*: copie a **Project URL** e a chave **anon / publishable** para `js/supabase-config.js`, faça commit e aguarde o deploy.
+
+> A URL e a chave *anon* são públicas por natureza; quem protege os dados são as regras criadas no passo 4. **Nunca** use a chave *service_role / secret* no site.
+
+**6. Primeira publicação** — abra o site com `#admin` no fim do endereço, entre com o e-mail e a senha do passo 2 e salve qualquer aba: os dados atuais passam a valer para todos. A senha do lojista é trocada pelo próprio Supabase (*Authentication → Users*).
 
 ## Autor
 
