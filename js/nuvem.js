@@ -28,7 +28,8 @@
         const timer = setTimeout(() => controller.abort(), 8000);
         try {
             const res = await fetch(`${url}/rest/v1/${TABLE}?select=key,data`, {
-                headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
+                // Chaves novas (sb_publishable_...) não são JWT: vão só no cabeçalho "apikey"
+                headers: anonKey.startsWith('sb_') ? { apikey: anonKey } : { apikey: anonKey, Authorization: `Bearer ${anonKey}` },
                 signal: controller.signal,
                 cache: 'no-store'
             });

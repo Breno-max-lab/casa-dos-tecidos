@@ -12,6 +12,6 @@
  * Deixando em branco, o painel continua funcionando só no navegador (modo local).
  */
 window.SUPABASE_CONFIG = {
-    url: '',
-    anonKey: ''
+    url: 'https://cvbjftdvymndglxeyskj.supabase.co',
+    anonKey: 'sb_publishable_wlCAOWNSNznGQw_S4byehQ_3ilEcnpl'
 };
