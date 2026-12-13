@@ -298,6 +298,8 @@
         syncFooter();
         // Mantém o rodapé em dia quando o painel admin salva alterações
         document.addEventListener('submit', () => setTimeout(syncFooter, 0), true);
+        // Dados novos vindos da nuvem (Supabase): atualiza faixa animada e rodapé
+        document.addEventListener('ct:data-updated', () => { setupMarquee(); syncFooter(); });
     }
 
     // Roda depois do script principal ter carregado catálogo e configurações

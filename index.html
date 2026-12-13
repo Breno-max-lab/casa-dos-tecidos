@@ -53,6 +53,9 @@
 
     <!-- Gerador de QR Code (qrcode-generator, MIT) -->
     <script src="js/qrcode.js" defer></script>
+    <!-- Dados na nuvem (Supabase): configure em js/supabase-config.js -->
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/nuvem.js" defer></script>
     <script src="js/interacoes.js" defer></script>
 
     <!-- Google Fonts: Playfair Display & Plus Jakarta Sans + Dancing Script -->
@@ -828,12 +831,17 @@
             </div>
 
             <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-bold text-inkBlack mb-1.5">Senha Administrativa</label>
-                    <input id="admin-password-input" type="password" required placeholder="Digite a senha (padrão: 1234)" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
-                    <p class="text-[11px] text-mutedSlate mt-1.5">Senha inicial padrão: <strong class="text-crimsonPrimary">1234</strong> (você pode alterar dentro do painel).</p>
+                <div id="admin-email-wrap" class="hidden">
+                    <label for="admin-email-input" class="block text-xs font-bold text-inkBlack mb-1.5">E-mail do administrador</label>
+                    <input id="admin-email-input" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
                 </div>
-                <button type="submit" class="w-full py-3 rounded-full bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite text-sm font-bold shadow-crimson transition-all">
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-bold text-inkBlack mb-1.5">Senha</label>
+                    <input id="admin-password-input" type="password" required autocomplete="current-password" placeholder="Digite sua senha" class="w-full px-4 py-3 rounded-xl bg-softSurface border border-neutralBorder text-sm focus:outline-none focus:border-crimsonPrimary" />
+                    <p id="admin-login-hint" class="text-[11px] text-mutedSlate mt-1.5">Modo local: as alterações ficam salvas só neste navegador.</p>
+                    <p id="admin-login-error" class="hidden text-[11px] font-semibold text-crimsonPrimary mt-1.5" role="alert"></p>
+                </div>
+                <button id="admin-login-submit" type="submit" class="w-full py-3 rounded-full bg-crimsonPrimary hover:bg-crimsonDark disabled:opacity-60 disabled:cursor-wait text-pureWhite text-sm font-bold shadow-crimson transition-all">
                     Entrar no Painel Admin
                 </button>
             </form>
@@ -846,12 +854,15 @@
             <!-- Cabeçalho Admin -->
             <div class="bg-crimsonPrimary text-pureWhite p-5 sm:px-8 flex flex-wrap items-center justify-between gap-4">
                 <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest bg-pureWhite/20 px-2.5 py-0.5 rounded-full">Modo Edição Ativo</span>
+                    <span id="admin-cloud-status" class="text-[10px] font-bold uppercase tracking-widest bg-pureWhite/20 px-2.5 py-0.5 rounded-full">Modo Edição Ativo</span>
                     <h2 class="font-serif text-2xl font-bold mt-1">Painel Administrativo — Casa dos Tecidos</h2>
                 </div>
                 <div class="flex items-center gap-2.5">
                     <button onclick="exportAdminBackup()" class="px-4 py-2 rounded-full bg-pureWhite/15 hover:bg-pureWhite/25 text-pureWhite text-xs font-bold transition-colors">
                         Exportar Backup
+                    </button>
+                    <button id="admin-logout-btn" onclick="adminLogout()" class="hidden px-4 py-2 rounded-full bg-pureWhite/15 hover:bg-pureWhite/25 text-pureWhite text-xs font-bold transition-colors">
+                        Sair
                     </button>
                     <button onclick="closeAdminDashboard()" class="px-5 py-2 rounded-full bg-pureWhite text-crimsonPrimary hover:bg-softSurface text-xs font-bold transition-colors">
                         Concluir e Voltar ao Site
@@ -1236,7 +1247,7 @@
                                 <label for="admin-contact-desc" class="block font-bold text-inkBlack mb-1">Texto da seção de contato</label>
                                 <textarea id="admin-contact-desc" rows="3" placeholder="" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary"></textarea>
                             </div>
-                        <div class="pt-4 border-t border-neutralBorder">
+                        <div id="admin-local-password-wrap" class="pt-4 border-t border-neutralBorder">
                             <div>
                                 <label for="admin-new-password" class="block font-bold text-inkBlack mb-1">Nova senha do painel (deixe em branco para manter a atual)</label>
                                 <input id="admin-new-password" type="password" autocomplete="new-password" minlength="6" placeholder="Nova senha" class="w-full px-3.5 py-2.5 rounded-xl bg-pureWhite border border-neutralBorder focus:outline-none focus:border-crimsonPrimary" /><p class="text-mutedSlate mt-1">Mínimo de 6 caracteres. A senha fica salva apenas neste navegador.</p>
@@ -1250,9 +1261,9 @@
                     <div class="p-5 rounded-2xl border border-crimsonPrimary/40 bg-crimsonLight flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h4 class="font-serif text-base font-bold text-crimsonDark">Restaurar dados originais</h4>
-                            <p class="text-mutedSlate">Apaga tecidos, inspirações e textos editados neste navegador. Exporte um backup antes.</p>
+                            <p class="text-mutedSlate">Volta tecidos, inspirações e textos para os dados originais do site (online, vale para todos os visitantes). Exporte um backup antes.</p>
                         </div>
-                        <button type="button" onclick="if (confirm('Tem certeza? Todas as edições feitas neste navegador serão apagadas.')) resetAllCmsToDefault()" class="px-4 py-2 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary font-bold hover:bg-crimsonPrimary hover:text-pureWhite">Restaurar Padrão</button>
+                        <button type="button" onclick="if (confirm('Tem certeza? Todas as edições serão substituídas pelos dados originais do site.')) resetAllCmsToDefault()" class="px-4 py-2 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary font-bold hover:bg-crimsonPrimary hover:text-pureWhite">Restaurar Padrão</button>
                     </div>
                 </div>
 
@@ -2008,13 +2019,114 @@
             });
         }
 
-        function saveCmsState() {
+        function isCloudEnabled() {
+            return !!(window.CloudStore && window.CloudStore.enabled);
+        }
+
+        // Cópia da configuração sem dados sensíveis (vai para a nuvem, que é pública para leitura)
+        function publicSiteConfig() {
+            const { adminPassword, ...rest } = siteConfig;
+            return rest;
+        }
+
+        function writeLocalCache() {
             try {
                 localStorage.setItem(CMS_FABRICS_KEY, JSON.stringify(fabricsCatalog));
-                localStorage.setItem(CMS_CONFIG_KEY, JSON.stringify(siteConfig));
+                localStorage.setItem(CMS_CONFIG_KEY, JSON.stringify(isCloudEnabled() ? publicSiteConfig() : siteConfig));
                 localStorage.setItem(CMS_INSPIRATIONS_KEY, JSON.stringify(inspirationsList));
+                return true;
             } catch (_) {
+                return false;
+            }
+        }
+
+        let cloudSaveTimer = null;
+        let cloudSaveInFlight = Promise.resolve();
+        function saveCmsState() {
+            const cachedOk = writeLocalCache();
+            if (isCloudEnabled() && window.CloudStore.isLoggedIn()) {
+                // Agrupa várias alterações seguidas em uma única gravação
+                clearTimeout(cloudSaveTimer);
+                setAdminCloudStatus('saving');
+                cloudSaveTimer = setTimeout(() => {
+                    cloudSaveInFlight = cloudSaveInFlight
+                        .then(() => window.CloudStore.saveAll({ fabrics: fabricsCatalog, config: publicSiteConfig(), inspirations: inspirationsList }))
+                        .then(() => setAdminCloudStatus('saved'))
+                        .catch(err => {
+                            setAdminCloudStatus('error');
+                            showToast('Não foi possível publicar online: ' + window.CloudStore.describeError(err));
+                        });
+                }, 400);
+                return;
+            }
+            if (!cachedOk) {
                 showToast('Aviso: limite de armazenamento de imagens atingido no navegador.');
+            }
+        }
+
+        function setAdminCloudStatus(state) {
+            const badge = document.getElementById('admin-cloud-status');
+            if (!badge) return;
+            const labels = {
+                local: 'Modo local • só neste navegador',
+                online: 'Online • alterações publicadas para todos',
+                saving: 'Publicando alterações…',
+                saved: 'Publicado ✓ • visível para todos',
+                error: 'Erro ao publicar • tente salvar de novo'
+            };
+            badge.textContent = labels[state] || labels.local;
+        }
+
+        function applyCloudData(data) {
+            if (!data) return false;
+            let changed = false;
+            if (Array.isArray(data.fabrics) && data.fabrics.length > 0) {
+                fabricsCatalog = data.fabrics;
+                changed = true;
+            }
+            if (data.config && typeof data.config === 'object') {
+                const { adminPassword, ...cloudCfg } = data.config;
+                siteConfig = { ...JSON.parse(JSON.stringify(defaultSiteConfig)), ...cloudCfg };
+                delete siteConfig.adminPassword;
+                changed = true;
+            }
+            if (Array.isArray(data.inspirations)) {
+                inspirationsList = data.inspirations;
+                changed = true;
+            }
+            if (!changed) return false;
+            fabricsCatalog.forEach(f => {
+                if (cardMeters[f.id] === undefined) cardMeters[f.id] = 1.0;
+                if (selectedColorsByFabric[f.id] === undefined) selectedColorsByFabric[f.id] = 0;
+            });
+            writeLocalCache();
+            return true;
+        }
+
+        // Redesenha todas as partes do site que dependem dos dados do painel
+        function refreshAllViews() {
+            initBrandLogo();
+            initMascotAvatar();
+            applySiteConfigToDOM();
+            populateShippingCitiesSelect();
+            renderCategoryPills();
+            renderCatalog();
+            renderComposeStudio();
+            renderInspirationsGallery();
+            renderSampleFlagStudio();
+            populateCalculatorSelect();
+            calculateYardage();
+            updateCartUI();
+            document.dispatchEvent(new CustomEvent('ct:data-updated'));
+        }
+
+        async function syncFromCloud() {
+            if (!isCloudEnabled()) return;
+            try {
+                const data = await window.CloudStore.fetchAll();
+                if (applyCloudData(data)) refreshAllViews();
+            } catch (err) {
+                console.warn('Casa dos Tecidos: usando dados salvos localmente.', err);
             }
         }
 
@@ -2078,6 +2190,7 @@
             updateCartUI();
             setupSearchListeners();
             checkDirectAdminRoute();
+            syncFromCloud();
         });
 
         function checkDirectAdminRoute() {
@@ -2220,7 +2333,11 @@
 
         // 3.1 LOGOTIPO DA LOJA E MASCOTE DO ASSISTENTE
         function initBrandLogo() {
-            const savedLogo = localStorage.getItem('casa_dos_tecidos_logo_dataurl');
+            if (siteConfig.logoUrl) {
+                applyBrandLogoSource(siteConfig.logoUrl);
+                return;
+            }
+            const savedLogo = isCloudEnabled() ? null : localStorage.getItem('casa_dos_tecidos_logo_dataurl');
             if (savedLogo) {
                 applyBrandLogoSource(savedLogo);
                 return;
@@ -2238,30 +2355,54 @@
             });
         }
 
-        function handleCustomLogoUpload(event) {
+        // Envia a imagem para a nuvem (logado) ou reduz e guarda no navegador (modo local)
+        async function prepareAdminImage(file, folder) {
+            if (window.CloudStore) {
+                showToast(window.CloudStore.isLoggedIn() ? 'Enviando imagem…' : 'Processando imagem…');
+                return window.CloudStore.prepareImage(file, folder);
+            }
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function imageUploadFailed(err) {
+            const msg = window.CloudStore ? window.CloudStore.describeError(err) : String(err?.message || err);
+            showToast('Não foi possível usar a imagem: ' + msg);
+        }
+
+        async function handleCustomLogoUpload(event) {
             const file = event.target.files?.[0];
+            event.target.value = '';
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const dataUrl = e.target?.result;
-                if (typeof dataUrl === 'string') {
-                    try { localStorage.setItem('casa_dos_tecidos_logo_dataurl', dataUrl); } catch (_) {}
-                    applyBrandLogoSource(dataUrl);
-                    showToast('Logotipo atualizado com sucesso!');
-                }
-            };
-            reader.readAsDataURL(file);
+            try {
+                const src = await prepareAdminImage(file, 'logo');
+                siteConfig.logoUrl = src;
+                saveCmsState();
+                applyBrandLogoSource(src);
+                showToast('Logotipo atualizado com sucesso!');
+            } catch (err) {
+                imageUploadFailed(err);
+            }
         }
 
         function resetCustomBrandLogo() {
+            delete siteConfig.logoUrl;
+            saveCmsState();
             localStorage.removeItem('casa_dos_tecidos_logo_dataurl');
-            document.querySelectorAll('.brand-logo-img').forEach(img => img.classList.add('hidden'));
-            document.querySelectorAll('.brand-logo-svg').forEach(el => el.classList.remove('hidden'));
+            initBrandLogo();
             showToast('Logotipo oficial restaurado!');
         }
 
         function initMascotAvatar() {
-            const savedMascot = localStorage.getItem('casa_dos_tecidos_mascote_dataurl');
+            if (siteConfig.mascotUrl) {
+                applyMascotSource(siteConfig.mascotUrl);
+                return;
+            }
+            const savedMascot = isCloudEnabled() ? null : localStorage.getItem('casa_dos_tecidos_mascote_dataurl');
             if (savedMascot) {
                 applyMascotSource(savedMascot);
                 return;
@@ -2279,25 +2420,26 @@
             });
         }
 
-        function handleCustomMascotUpload(event) {
+        async function handleCustomMascotUpload(event) {
             const file = event.target.files?.[0];
+            event.target.value = '';
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const dataUrl = e.target?.result;
-                if (typeof dataUrl === 'string') {
-                    try { localStorage.setItem('casa_dos_tecidos_mascote_dataurl', dataUrl); } catch (_) {}
-                    applyMascotSource(dataUrl);
-                    showToast('Avatar do assistente Carretel atualizado!');
-                }
-            };
-            reader.readAsDataURL(file);
+            try {
+                const src = await prepareAdminImage(file, 'mascote');
+                siteConfig.mascotUrl = src;
+                saveCmsState();
+                applyMascotSource(src);
+                showToast('Avatar do assistente Carretel atualizado!');
+            } catch (err) {
+                imageUploadFailed(err);
+            }
         }
 
         function resetCustomMascot() {
+            delete siteConfig.mascotUrl;
+            saveCmsState();
             localStorage.removeItem('casa_dos_tecidos_mascote_dataurl');
-            document.querySelectorAll('.mascot-img').forEach(img => img.classList.add('hidden'));
-            document.querySelectorAll('.mascot-svg').forEach(el => el.classList.remove('hidden'));
+            initMascotAvatar();
             showToast('Mascote padrão restaurado!');
         }
 
@@ -3553,13 +3695,34 @@
         }
 
         // 10. PAINEL ADMINISTRATIVO (CMS COMPLETO DA LOJA)
-        function openAdminGate() {
+        async function openAdminGate() {
+            const cloud = isCloudEnabled();
+            // Já logado no Supabase neste navegador: entra direto
+            if (cloud) {
+                try {
+                    if (await window.CloudStore.getSession()) {
+                        openAdminDashboard();
+                        return;
+                    }
+                } catch (_) { /* segue para o formulário */ }
+            }
             const modal = document.getElementById('admin-login-modal');
             const input = document.getElementById('admin-password-input');
+            const emailWrap = document.getElementById('admin-email-wrap');
+            const emailInput = document.getElementById('admin-email-input');
+            const hint = document.getElementById('admin-login-hint');
+            document.getElementById('admin-login-error')?.classList.add('hidden');
             if (input) input.value = '';
+            emailWrap?.classList.toggle('hidden', !cloud);
+            if (emailInput) emailInput.required = cloud;
+            if (hint) {
+                hint.textContent = cloud
+                    ? 'Entre com o usuário administrador criado no Supabase. As alterações ficam visíveis para todos.'
+                    : 'Modo local: as alterações ficam salvas só neste navegador.';
+            }
             modal?.classList.remove('hidden');
             modal?.classList.add('flex');
-            setTimeout(() => input?.focus(), 100);
+            setTimeout(() => (cloud && emailInput && !emailInput.value ? emailInput : input)?.focus(), 100);
         }
 
         function closeAdminLogin() {
@@ -3568,21 +3731,59 @@
             modal?.classList.remove('flex');
         }
 
-        function handleAdminLogin(event) {
+        function showAdminLoginError(message) {
+            const el = document.getElementById('admin-login-error');
+            if (!el) { showToast(message); return; }
+            el.textContent = message;
+            el.classList.remove('hidden');
+        }
+
+        async function handleAdminLogin(event) {
             event.preventDefault();
             const typed = document.getElementById('admin-password-input')?.value || '';
+            document.getElementById('admin-login-error')?.classList.add('hidden');
+
+            if (isCloudEnabled()) {
+                const email = document.getElementById('admin-email-input')?.value.trim() || '';
+                const btn = document.getElementById('admin-login-submit');
+                if (btn) { btn.disabled = true; btn.textContent = 'Entrando…'; }
+                try {
+                    await window.CloudStore.signIn(email, typed);
+                    // Garante que o painel abre com a versão mais recente publicada
+                    const data = await window.CloudStore.fetchAll().catch(() => null);
+                    if (applyCloudData(data)) refreshAllViews();
+                    closeAdminLogin();
+                    openAdminDashboard();
+                } catch (err) {
+                    showAdminLoginError(window.CloudStore.describeError(err));
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = 'Entrar no Painel Admin'; }
+                }
+                return;
+            }
+
             const expected = siteConfig.adminPassword || '1234';
             if (typed === expected) {
                 closeAdminLogin();
                 openAdminDashboard();
             } else {
-                showToast('Senha incorreta. Tente novamente.');
+                showAdminLoginError('Senha incorreta. Tente novamente.');
             }
+        }
+
+        async function adminLogout() {
+            try { await window.CloudStore?.signOut(); } catch (_) {}
+            closeAdminDashboard();
+            showToast('Você saiu do painel administrativo.');
         }
 
         function openAdminDashboard() {
             const dash = document.getElementById('admin-dashboard-modal');
             dash?.classList.remove('hidden');
+            const online = isCloudEnabled() && window.CloudStore.isLoggedIn();
+            setAdminCloudStatus(online ? 'online' : 'local');
+            document.getElementById('admin-logout-btn')?.classList.toggle('hidden', !online);
+            document.getElementById('admin-local-password-wrap')?.classList.toggle('hidden', isCloudEnabled());
             switchAdminTab('tecidos');
             renderAdminFabricsList();
             renderAdminInspirationsList();
@@ -3910,22 +4111,22 @@
             document.getElementById('admin-fabric-editor-form')?.classList.add('hidden');
         }
 
-        function handleAdminFabricImageUpload(event) {
+        async function handleAdminFabricImageUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                const dataUrl = e.target?.result;
-                if (typeof dataUrl === 'string') {
-                    document.getElementById('admin-fab-image-data').value = dataUrl;
-                    const preview = document.getElementById('admin-fab-image-preview');
-                    if (preview) {
-                        preview.src = dataUrl;
-                        preview.classList.remove('hidden');
-                    }
+            try {
+                const src = await prepareAdminImage(file, 'tecidos');
+                document.getElementById('admin-fab-image-data').value = src;
+                const preview = document.getElementById('admin-fab-image-preview');
+                if (preview) {
+                    preview.src = src;
+                    preview.classList.remove('hidden');
                 }
-            };
-            reader.readAsDataURL(file);
+                showToast('Imagem pronta! Clique em salvar o tecido.');
+            } catch (err) {
+                event.target.value = '';
+                imageUploadFailed(err);
+            }
         }
 
         function clearAdminFabricImage() {
@@ -4053,16 +4254,16 @@
             document.getElementById('admin-inspiration-form')?.classList.add('hidden');
         }
 
-        function handleAdminInspirationImageUpload(event) {
+        async function handleAdminInspirationImageUpload(event) {
             const file = event.target.files?.[0];
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                if (typeof e.target?.result === 'string') {
-                    document.getElementById('admin-insp-image-data').value = e.target.result;
-                }
-            };
-            reader.readAsDataURL(file);
+            try {
+                document.getElementById('admin-insp-image-data').value = await prepareAdminImage(file, 'inspiracoes');
+                showToast('Foto pronta! Clique em salvar a inspiração.');
+            } catch (err) {
+                event.target.value = '';
+                imageUploadFailed(err);
+            }
         }
 
         function saveAdminInspiration(event) {
@@ -4101,19 +4302,18 @@
             showToast('Peça removida da galeria.');
         }
 
-        function handleHeroBannerUpload(event) {
+        async function handleHeroBannerUpload(event) {
             const file = event.target.files?.[0];
+            event.target.value = '';
             if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                if (typeof e.target?.result === 'string') {
-                    siteConfig.heroBannerUrl = e.target.result;
-                    saveCmsState();
-                    applySiteConfigToDOM();
-                    showToast('Imagem de banner adicionada à seção principal!');
-                }
-            };
-            reader.readAsDataURL(file);
+            try {
+                siteConfig.heroBannerUrl = await prepareAdminImage(file, 'banner');
+                saveCmsState();
+                applySiteConfigToDOM();
+                showToast('Imagem de banner adicionada à seção principal!');
+            } catch (err) {
+                imageUploadFailed(err);
+            }
         }
 
         function clearHeroBanner() {
@@ -4164,7 +4364,7 @@
             siteConfig.contactTitle = document.getElementById('admin-contact-title').value.trim();
             siteConfig.contactDesc = document.getElementById('admin-contact-desc').value.trim();
 
-            const newPass = document.getElementById('admin-new-password').value.trim();
+            const newPass = isCloudEnabled() ? '' : document.getElementById('admin-new-password').value.trim();
             if (newPass) {
                 siteConfig.adminPassword = newPass;
                 document.getElementById('admin-new-password').value = '';
@@ -4192,14 +4392,11 @@
             localStorage.removeItem(CMS_CONFIG_KEY);
             localStorage.removeItem(CMS_INSPIRATIONS_KEY);
             loadCmsState();
-            applySiteConfigToDOM();
-            populateShippingCitiesSelect();
-            renderCategoryPills();
-            renderCatalog();
-            renderComposeStudio();
-            renderInspirationsGallery();
-            renderSampleFlagStudio();
-            populateCalculatorSelect();
+            if (isCloudEnabled()) {
+                delete siteConfig.adminPassword;
+                saveCmsState(); // publica os dados originais para todos
+            }
+            refreshAllViews();
             renderAdminFabricsList();
             renderAdminInspirationsList();
             populateAdminForms();
