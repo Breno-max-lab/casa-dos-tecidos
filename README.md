@@ -82,6 +82,12 @@ Com o Supabase configurado, o que o lojista edita no painel (tecidos, fotos, tex
 
 **6. Primeira publicação** — abra o site com `#admin` no fim do endereço, entre com o e-mail e a senha do passo 2 e salve qualquer aba: os dados atuais passam a valer para todos. A senha do lojista é trocada pelo próprio Supabase (*Authentication → Users*).
 
+## Direitos
+
+Código publicado com autorização da Casa dos Tecidos, para fins de portfólio. Todos os direitos reservados.
+
+Não há licença de uso: o código pode ser lido, mas não pode ser copiado, modificado nem reutilizado sem autorização. A marca, a logo, o mascote e as fotos pertencem à Casa dos Tecidos.
+
 ## Autor
 
 **Erik Breno** · [LinkedIn](https://www.linkedin.com/in/erik-breno) · Desenvolvedor freelancer
