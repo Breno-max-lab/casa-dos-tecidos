@@ -3,6 +3,10 @@
 > Site institucional e catálogo para uma loja de tecidos em Juruti (PA), com envio para Santarém e cidades vizinhas.
 > **Projeto freelance** entregue para cliente real.
 
+**[▶️ Ver o site no ar](https://casa-dos-tecidos.onrender.com/)**
+
+![Página inicial da Casa dos Tecidos](docs/img/casa-home.jpg)
+
 ## Destaques
 
 - **Catálogo de tecidos e cores** com modal de detalhes e comparador lado a lado.
@@ -14,6 +18,8 @@
 - **QR Code** para divulgação no ponto físico.
 - SEO e compartilhamento: meta description, Open Graph e ícones.
 - **Design interativo**: hero animado, faixa de tecidos, seção "Como funciona", animações ao rolar, cartões com inclinação 3D e catálogo em carrossel no celular (respeitando "reduzir movimento").
+
+![Calculadora de metragem](docs/img/casa-calculadora.jpg)
 
 ## Tecnologias
 
@@ -28,6 +34,8 @@ git clone https://github.com/erik-breno/casa-dos-tecidos.git
 cd casa-dos-tecidos
 python -m http.server 8080
 ```
+
+> O site está hospedado no plano gratuito do Render: se ficou um tempo sem visitas, a primeira abertura pode levar até 1 minuto.
 
 ## Estrutura
 
