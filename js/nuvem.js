@@ -72,6 +72,28 @@
         }
     }
 
+    // Consulta um pedido pelo código + 4 últimos dígitos do telefone (função consultar_pedido)
+    async function trackOrder(codigo, finalTel) {
+        if (!enabled) throw new Error('Supabase não configurado.');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+            const headers = anonKey.startsWith('sb_') ? { apikey: anonKey } : { apikey: anonKey, Authorization: `Bearer ${anonKey}` };
+            const res = await fetch(`${url}/rest/v1/rpc/consultar_pedido`, {
+                method: 'POST',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ p_codigo: codigo, p_final_tel: finalTel }),
+                signal: controller.signal,
+                cache: 'no-store'
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) throw new Error((body && body.message) || `HTTP ${res.status}`);
+            return body && typeof body === 'object' ? body : null;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
     /* ---------- Cliente oficial (só para o painel admin) ---------- */
     function loadScript(src) {
         return new Promise((resolve, reject) => {
@@ -214,6 +236,7 @@
         enabled,
         fetchAll,
         createOrder,
+        trackOrder,
         getSession,
         signIn,
         signOut,

@@ -92,11 +92,13 @@ Não há licença de uso: o código pode ser lido, mas não pode ser copiado, mo
 
 **Erik Breno** · [LinkedIn](https://www.linkedin.com/in/erik-breno) · Desenvolvedor freelancer
 
-## Pedidos do site no PDV da loja
+## Pedidos pelo site e acompanhamento
 
-Ao tocar em **Enviar Pedido pelo WhatsApp**, o site registra o pedido no Supabase (com nome, WhatsApp, itens, entrega e totais), recebe um **código** e só então abre o WhatsApp com esse código na mensagem. O PDV da loja busca os pedidos novos a cada minuto, avisa com som e imprime a ficha de separação. Se o registro falhar (sem internet ou Supabase fora do ar), o site segue só pelo WhatsApp, como antes.
+A cliente monta a lista, informa nome e WhatsApp e toca em **Fazer Pedido**. O pedido vai direto para o PDV da loja (com aviso sonoro e ficha impressa) e ela recebe um **número de pedido**. Em **Meu pedido** (`#pedido` no endereço) ela acompanha a situação com o número e os 4 últimos dígitos do telefone: *Recebido → Confirmado → Em separação → Pronto → Entregue*, além do valor confirmado e de uma mensagem da loja. A página atualiza sozinha a cada minuto e o aparelho lembra os últimos pedidos.
 
-**Ativar:** *SQL Editor → New query*: cole `supabase/pedidos.sql` e clique em *Run* (depois do `setup.sql`).
+O WhatsApp continua como opção ("Falar com a loja"). Se o pedido não puder ser registrado (sem internet ou Supabase fora do ar), o carrinho é mantido e aparece o botão para enviar pelo WhatsApp.
 
-- Visitantes **não leem** pedidos: só podem criar pela função `criar_pedido`, que valida os dados e limita envios repetidos (3 por telefone a cada 10 minutos).
-- Só o e-mail cadastrado em `site_admins` lê e altera o status dos pedidos (o PDV entra com esse login).
+**Ativar / atualizar:** *SQL Editor → New query*: cole `supabase/pedidos.sql` e clique em *Run* (depois do `setup.sql`). O arquivo pode ser rodado de novo a cada atualização.
+
+- Visitantes **não leem** a tabela: só criam pedidos pela função `criar_pedido` (dados validados, até 3 pedidos por telefone a cada 10 minutos) e consultam pela função `consultar_pedido`, que exige número + final do telefone e não devolve telefone nem endereço.
+- Só o e-mail cadastrado em `site_admins` lê e altera os pedidos (o PDV entra com esse login), e só a situação, a confirmação, o valor confirmado e as mensagens.
