@@ -9,6 +9,9 @@
 --    que valida os dados, limita pedidos repetidos e devolve o código do pedido.
 --  - Ninguém de fora consegue ler os pedidos (dados de clientes).
 --  - Só o lojista (e-mail em site_admins) lê e altera, pelo PDV.
+--  - A cliente acompanha o pedido pela função consultar_pedido, informando o
+--    código e os 4 últimos dígitos do telefone. Ela vê só a situação, os itens,
+--    os valores e a mensagem da loja: nada de telefone completo ou endereço.
 -- =====================================================================
 
 create table if not exists public.pedidos (
@@ -32,6 +35,11 @@ create table if not exists public.pedidos (
     venda_pdv         integer,
     obs_loja          text check (char_length(obs_loja) <= 500)
 );
+
+-- campos da confirmação pela loja (versão 2: acompanhamento pelo site)
+alter table public.pedidos add column if not exists confirmado_em    timestamptz;
+alter table public.pedidos add column if not exists valor_confirmado numeric(10,2) check (valor_confirmado >= 0);
+alter table public.pedidos add column if not exists msg_cliente      text check (char_length(msg_cliente) <= 500);
 
 create index if not exists pedidos_criado_em_idx on public.pedidos (criado_em desc);
 create index if not exists pedidos_telefone_idx  on public.pedidos (cliente_telefone, criado_em desc);
@@ -122,6 +130,46 @@ revoke all on function public.criar_pedido(jsonb) from public;
 grant execute on function public.criar_pedido(jsonb) to anon, authenticated;
 
 -- ---------------------------------------------------------------------
+-- Função que a cliente usa para acompanhar o pedido no site
+-- Precisa do código E dos 4 últimos dígitos do telefone; devolve só o necessário.
+-- ---------------------------------------------------------------------
+create or replace function public.consultar_pedido(p_codigo text, p_final_tel text)
+returns jsonb
+language sql
+stable
+security definer
+set search_path = public
+as $$
+    select jsonb_build_object(
+        'codigo',           p.codigo,
+        'status',           p.status,
+        'entrega',          p.entrega,
+        'cidade',           p.cidade,
+        'primeiro_nome',    split_part(p.cliente_nome, ' ', 1),
+        'criado_em',        p.criado_em,
+        'atualizado_em',    p.atualizado_em,
+        'confirmado_em',    p.confirmado_em,
+        'itens',            (select coalesce(jsonb_agg(jsonb_build_object(
+                                 'nome', i->>'nome', 'cor', i->>'cor', 'metros', i->'metros', 'kit', i->'kit', 'preco', i->'preco')), '[]'::jsonb)
+                             from jsonb_array_elements(p.itens) i),
+        'subtotal',         p.subtotal,
+        'desconto',         p.desconto,
+        'frete',            p.frete,
+        'total',            p.total,
+        'valor_confirmado', p.valor_confirmado,
+        'msg_cliente',      p.msg_cliente
+    )
+    from public.pedidos p
+    where p.codigo = upper(btrim(coalesce(p_codigo, '')))
+      and char_length(regexp_replace(coalesce(p_final_tel, ''), '\D', '', 'g')) = 4
+      and right(p.cliente_telefone, 4) = regexp_replace(p_final_tel, '\D', '', 'g')
+    limit 1;
+$$;
+
+revoke all on function public.consultar_pedido(text, text) from public;
+grant execute on function public.consultar_pedido(text, text) to anon, authenticated;
+
+-- ---------------------------------------------------------------------
 -- Regras de segurança: só o lojista lê e altera; ninguém apaga pelo site
 -- ---------------------------------------------------------------------
 alter table public.pedidos enable row level security;
@@ -141,4 +189,4 @@ create policy "Lojista altera pedidos"
 
 revoke all on public.pedidos from anon, authenticated;
 grant select on public.pedidos to authenticated;
-grant update (status, venda_pdv, obs_loja) on public.pedidos to authenticated;
+grant update (status, venda_pdv, obs_loja, confirmado_em, valor_confirmado, msg_cliente) on public.pedidos to authenticated;
