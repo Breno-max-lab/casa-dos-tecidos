@@ -45,6 +45,33 @@
         }
     }
 
+    /* ---------- Pedido do site (visitante) ---------- */
+    // Grava o pedido pela função criar_pedido (validada no banco) e devolve o código.
+    async function createOrder(payload) {
+        if (!enabled) throw new Error('Supabase não configurado.');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 10000);
+        try {
+            const headers = anonKey.startsWith('sb_') ? { apikey: anonKey } : { apikey: anonKey, Authorization: `Bearer ${anonKey}` };
+            const res = await fetch(`${url}/rest/v1/rpc/criar_pedido`, {
+                method: 'POST',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ p: payload }),
+                signal: controller.signal,
+                cache: 'no-store'
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) {
+                const err = new Error((body && body.message) || `HTTP ${res.status}`);
+                err.userFacing = !!(body && body.code === 'P0001');
+                throw err;
+            }
+            return typeof body === 'string' ? body : null;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
     /* ---------- Cliente oficial (só para o painel admin) ---------- */
     function loadScript(src) {
         return new Promise((resolve, reject) => {
@@ -186,6 +213,7 @@
     window.CloudStore = {
         enabled,
         fetchAll,
+        createOrder,
         getSession,
         signIn,
         signOut,

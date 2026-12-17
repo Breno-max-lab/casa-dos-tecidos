@@ -91,3 +91,12 @@ Não há licença de uso: o código pode ser lido, mas não pode ser copiado, mo
 ## Autor
 
 **Erik Breno** · [LinkedIn](https://www.linkedin.com/in/erik-breno) · Desenvolvedor freelancer
+
+## Pedidos do site no PDV da loja
+
+Ao tocar em **Enviar Pedido pelo WhatsApp**, o site registra o pedido no Supabase (com nome, WhatsApp, itens, entrega e totais), recebe um **código** e só então abre o WhatsApp com esse código na mensagem. O PDV da loja busca os pedidos novos a cada minuto, avisa com som e imprime a ficha de separação. Se o registro falhar (sem internet ou Supabase fora do ar), o site segue só pelo WhatsApp, como antes.
+
+**Ativar:** *SQL Editor → New query*: cole `supabase/pedidos.sql` e clique em *Run* (depois do `setup.sql`).
+
+- Visitantes **não leem** pedidos: só podem criar pela função `criar_pedido`, que valida os dados e limita envios repetidos (3 por telefone a cada 10 minutos).
+- Só o e-mail cadastrado em `site_admins` lê e altera o status dos pedidos (o PDV entra com esse login).
