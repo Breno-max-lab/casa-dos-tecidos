@@ -48,6 +48,12 @@ alter table public.pedidos add column if not exists forma_pagamento text check (
 alter table public.pedidos add column if not exists troco_para      numeric(10,2) check (troco_para >= 0 and troco_para < 100000);
 alter table public.pedidos add column if not exists pago_em         timestamptz;
 
+-- PIX pelo Mercado Pago (versão 4): cobrança com prazo de 5 minutos, confirmada automaticamente
+alter table public.pedidos add column if not exists mp_pagamento_id text;
+alter table public.pedidos add column if not exists pix_copia_cola  text;
+alter table public.pedidos add column if not exists pix_qr_base64   text;
+alter table public.pedidos add column if not exists pix_expira_em   timestamptz;
+
 create index if not exists pedidos_criado_em_idx on public.pedidos (criado_em desc);
 create index if not exists pedidos_telefone_idx  on public.pedidos (cliente_telefone, criado_em desc);
 
@@ -136,7 +142,8 @@ begin
     end loop;
 
     insert into public.pedidos (codigo, cliente_nome, cliente_telefone, entrega, endereco, cidade, observacao,
-                                itens, subtotal, desconto, frete, total, pagamento, forma_pagamento, troco_para)
+                                itens, subtotal, desconto, frete, total, pagamento, forma_pagamento, troco_para,
+                                pix_expira_em)
     values (v_codigo, v_nome, v_tel, v_entrega,
             left(nullif(btrim(p->>'endereco'), ''), 300),
             left(nullif(btrim(p->>'cidade'), ''), 120),
@@ -146,7 +153,8 @@ begin
             greatest(0, least(999999, coalesce((p->>'desconto')::numeric, 0))),
             greatest(0, least(999999, coalesce((p->>'frete')::numeric, 0))),
             greatest(0, least(999999, coalesce((p->>'total')::numeric, 0))),
-            v_pag, v_forma, v_troco);
+            v_pag, v_forma, v_troco,
+            case when v_pag = 'pix_site' then now() + interval '5 minutes' end);
     return v_codigo;
 end $$;
 
@@ -166,7 +174,9 @@ set search_path = public
 as $$
     select jsonb_build_object(
         'codigo',           p.codigo,
-        'status',           p.status,
+        'status',           case when p.pagamento = 'pix_site' and p.pago_em is null and p.status in ('novo','recebido')
+                                      and p.pix_expira_em < now() then 'cancelado' else p.status end,
+        'expirado',         (p.pagamento = 'pix_site' and p.pago_em is null and p.pix_expira_em < now()),
         'entrega',          p.entrega,
         'cidade',           p.cidade,
         'primeiro_nome',    split_part(p.cliente_nome, ' ', 1),
@@ -185,7 +195,11 @@ as $$
         'pagamento',        p.pagamento,
         'forma_pagamento',  p.forma_pagamento,
         'troco_para',       p.troco_para,
-        'pago_em',          p.pago_em
+        'pago_em',          p.pago_em,
+        'pix_expira_em',    p.pix_expira_em,
+        'pix_copia_cola',   case when p.pago_em is null and p.pix_expira_em > now() then p.pix_copia_cola end,
+        'pix_qr_base64',    case when p.pago_em is null and p.pix_expira_em > now() then p.pix_qr_base64 end,
+        'agora',            now()
     )
     from public.pedidos p
     where p.codigo = upper(btrim(coalesce(p_codigo, '')))
@@ -218,3 +232,35 @@ create policy "Lojista altera pedidos"
 revoke all on public.pedidos from anon, authenticated;
 grant select on public.pedidos to authenticated;
 grant update (status, venda_pdv, obs_loja, confirmado_em, valor_confirmado, msg_cliente, pago_em) on public.pedidos to authenticated;
+
+-- ---------------------------------------------------------------------
+-- PIX não pago em 5 minutos: o pedido é cancelado sozinho (a cada minuto).
+-- Se o pagamento chegar depois (o Mercado Pago avisa), a função "pix" reabre o pedido.
+-- ---------------------------------------------------------------------
+create or replace function public.cancelar_pix_vencidos()
+returns integer
+language sql
+security definer
+set search_path = public
+as $$
+    with c as (
+        update public.pedidos
+           set status = 'cancelado',
+               msg_cliente = coalesce(msg_cliente, 'O tempo para pagar o PIX acabou e o pedido foi cancelado. Se quiser, faça o pedido de novo.')
+         where pagamento = 'pix_site' and pago_em is null
+           and status in ('novo','recebido') and pix_expira_em < now() - interval '30 seconds'
+        returning 1)
+    select count(*)::int from c;
+$$;
+revoke all on function public.cancelar_pix_vencidos() from public, anon, authenticated;
+
+do $$
+begin
+    create extension if not exists pg_cron;
+    if exists (select 1 from cron.job where jobname = 'cancelar-pix-vencidos') then
+        perform cron.unschedule('cancelar-pix-vencidos');
+    end if;
+    perform cron.schedule('cancelar-pix-vencidos', '* * * * *', 'select public.cancelar_pix_vencidos()');
+exception when others then
+    raise notice 'pg_cron indisponível (%): o cancelamento fica por conta do site e da função pix.', sqlerrm;
+end $$;

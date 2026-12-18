@@ -94,6 +94,28 @@
         }
     }
 
+    // PIX do pedido pelo Mercado Pago (função "pix" do Supabase): acao = 'criar' | 'verificar'
+    async function pixOrder(acao, codigo, finalTel) {
+        if (!enabled) throw new Error('Supabase não configurado.');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 20000);
+        try {
+            const headers = anonKey.startsWith('sb_') ? { apikey: anonKey } : { apikey: anonKey, Authorization: `Bearer ${anonKey}` };
+            const res = await fetch(`${url}/functions/v1/pix`, {
+                method: 'POST',
+                headers: { ...headers, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ acao, codigo, final_tel: finalTel }),
+                signal: controller.signal,
+                cache: 'no-store'
+            });
+            const body = await res.json().catch(() => null);
+            if (!res.ok) { const e = new Error((body && body.erro) || `HTTP ${res.status}`); e.userFacing = !!(body && body.erro); throw e; }
+            return body;
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
     /* ---------- Cliente oficial (só para o painel admin) ---------- */
     function loadScript(src) {
         return new Promise((resolve, reject) => {
@@ -237,6 +259,7 @@
         fetchAll,
         createOrder,
         trackOrder,
+        pixOrder,
         getSession,
         signIn,
         signOut,
