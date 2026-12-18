@@ -1,4 +1,4 @@
-// Casa dos Tecidos — PIX dos pedidos do site pelo Mercado Pago
+// Casa dos Tecidos — PIX dos pedidos do site pelo Mercado Pago (API de Orders)
 //
 // Ações (POST com JSON):
 //   { "acao": "criar",     "codigo": "AB12C", "final_tel": "1234" }  -> gera (ou devolve) o PIX do pedido
@@ -12,10 +12,12 @@
 // SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY já existem em toda função do Supabase.
 //
 // Ao criar a função, desligue "Verify JWT" (o Mercado Pago não envia login).
+// No Mercado Pago, configure o webhook com o tópico "Order" apontando para esta função.
 
 const SB_URL = Deno.env.get("SUPABASE_URL")!;
 const SB_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const MP_TOKEN = Deno.env.get("MP_ACCESS_TOKEN") ?? "";
+const uuid = () => crypto.randomUUID();
 const MP_SECRET = Deno.env.get("MP_WEBHOOK_SECRET") ?? "";
 const PAYER_EMAIL = Deno.env.get("MP_PAYER_EMAIL") ?? "";
 const PRAZO_MIN = 5;
@@ -77,11 +79,14 @@ const publico = (p: Pedido) => ({
 });
 
 // marca o pedido como pago se o pagamento do Mercado Pago foi aprovado e bate com o pedido
-async function aplicarPagamento(p: Pedido, pay: any): Promise<Pedido> {
-  if (pay?.status !== "approved" || String(pay?.external_reference) !== p.codigo) return p;
-  if (Number(pay.transaction_amount) + 0.009 < valorDo(p)) return p; // valor menor que o do pedido: deixa para a loja conferir
+const ordemPaga = (o: any) => o?.status === "processed" && (!o.status_detail || o.status_detail === "accredited");
+const ordemAberta = (o: any) => o?.status === "action_required" || o?.status === "created";
+
+async function aplicarPagamento(p: Pedido, ordem: any): Promise<Pedido> {
+  if (!ordemPaga(ordem) || String(ordem?.external_reference) !== p.codigo) return p;
+  if (Number(ordem.total_amount) + 0.009 < valorDo(p)) return p; // valor menor que o do pedido: deixa para a loja conferir
   if (p.pago_em) return p;
-  const patch: Record<string, unknown> = { pago_em: pay.date_approved ?? new Date().toISOString(), mp_pagamento_id: String(pay.id) };
+  const patch: Record<string, unknown> = { pago_em: ordem.last_updated_date ?? new Date().toISOString(), mp_pagamento_id: String(ordem.id) };
   if (p.status === "cancelado") { // pagou depois do prazo: o pedido volta a valer
     patch.status = "recebido";
     patch.msg_cliente = "Recebemos seu PIX depois do prazo, mas tudo certo: seu pedido continua valendo.";
@@ -97,27 +102,34 @@ async function criar(p: Pedido) {
   if (!MP_TOKEN) return json({ erro: "PIX indisponível no momento." }, 503);
 
   const nome = p.cliente_nome.trim().split(/\s+/);
-  const pay = await mp("/v1/payments", {
+  const valor = valorDo(p).toFixed(2);
+  const ordem = await mp("/v1/orders", {
     method: "POST",
     headers: { "X-Idempotency-Key": `pedido-${p.codigo}` },
     body: JSON.stringify({
-      transaction_amount: valorDo(p),
-      description: `Pedido ${p.codigo} - Casa dos Tecidos`,
-      payment_method_id: "pix",
+      type: "online",
+      processing_mode: "automatic",
+      total_amount: valor,
       external_reference: p.codigo,
-      notification_url: `${SB_URL}/functions/v1/pix`,
-      // o Mercado Pago exige pelo menos 30 min; o prazo de 5 min é controlado aqui e o PIX é cancelado ao vencer
-      date_of_expiration: new Date(Date.now() + 30 * 60_000).toISOString().replace("Z", "+00:00"),
+      description: `Pedido ${p.codigo} - Casa dos Tecidos`,
       payer: {
         email: PAYER_EMAIL || `pedido.${p.codigo.toLowerCase()}@casadostecidos.com.br`,
         first_name: nome[0] ?? "Cliente",
         last_name: nome.slice(1).join(" ") || "Casa dos Tecidos",
       },
+      transactions: {
+        payments: [{
+          amount: valor,
+          payment_method: { id: "pix", type: "bank_transfer" },
+          // o Mercado Pago exige pelo menos 30 min; o prazo de 5 min é controlado aqui e a cobrança é cancelada ao vencer
+          expiration_time: "PT30M",
+        }],
+      },
     }),
   });
-  const td = pay?.point_of_interaction?.transaction_data ?? {};
+  const td = ordem?.transactions?.payments?.[0]?.payment_method ?? {};
   const atualizado = await atualizar(p.id, {
-    mp_pagamento_id: String(pay.id),
+    mp_pagamento_id: String(ordem.id),
     pix_copia_cola: td.qr_code ?? null,
     pix_qr_base64: td.qr_code_base64 ?? null,
     pix_expira_em: new Date(Date.now() + PRAZO_MIN * 60_000).toISOString(),
@@ -128,10 +140,10 @@ async function criar(p: Pedido) {
 async function verificar(p: Pedido) {
   if (p.pagamento !== "pix_site") return json(publico(p));
   if (!p.pago_em && p.mp_pagamento_id && MP_TOKEN) {
-    const pay = await mp(`/v1/payments/${p.mp_pagamento_id}`);
-    p = await aplicarPagamento(p, pay);
+    const ordem = await mp(`/v1/orders/${p.mp_pagamento_id}`);
+    p = await aplicarPagamento(p, ordem);
     if (!p.pago_em && vencido(p)) {
-      if (pay?.status === "pending") await mp(`/v1/payments/${p.mp_pagamento_id}`, { method: "PUT", body: JSON.stringify({ status: "cancelled" }) }).catch(() => null);
+      if (ordemAberta(ordem)) await mp(`/v1/orders/${p.mp_pagamento_id}/cancel`, { method: "POST", headers: { "X-Idempotency-Key": uuid() } }).catch(() => null);
       if (p.status === "novo" || p.status === "recebido") {
         p = await atualizar(p.id, { status: "cancelado", msg_cliente: "O tempo para pagar o PIX acabou e o pedido foi cancelado. Se quiser, faça o pedido de novo." });
       }
@@ -159,14 +171,14 @@ async function webhook(req: Request, body: any) {
   const url = new URL(req.url);
   const dataId = String(url.searchParams.get("data.id") ?? body?.data?.id ?? url.searchParams.get("id") ?? "");
   const tipo = String(body?.type ?? url.searchParams.get("type") ?? url.searchParams.get("topic") ?? "");
-  if (!dataId || (tipo && tipo !== "payment")) return json({ ok: true });
+  if (!dataId || (tipo && tipo !== "order")) return json({ ok: true });
   if (!(await assinaturaOk(req, dataId))) return json({ erro: "assinatura inválida" }, 401);
   if (!MP_TOKEN) return json({ erro: "sem token" }, 503);
-  const pay = await mp(`/v1/payments/${encodeURIComponent(dataId)}`);
-  const codigo = String(pay?.external_reference ?? "");
+  const ordem = await mp(`/v1/orders/${encodeURIComponent(dataId)}`);
+  const codigo = String(ordem?.external_reference ?? "");
   if (!/^[A-Z0-9]{5}$/.test(codigo)) return json({ ok: true });
   const p = await pedidoPorCodigo(codigo);
-  if (p) await aplicarPagamento(p, pay);
+  if (p) await aplicarPagamento(p, ordem);
   return json({ ok: true });
 }
 
