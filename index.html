@@ -1577,7 +1577,7 @@
                         </select>
                         <input id="cart-pay-change" type="text" inputmode="decimal" maxlength="10" placeholder="Troco para quanto? (opcional, ex.: 100)" class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack placeholder:text-mutedSlate focus:outline-none focus:border-crimsonPrimary" />
                     </div>
-                    <p id="cart-pay-hint" class="text-[11px] text-mutedSlate">Depois de enviar o pedido aparece o QR Code e o código copia e cola. A loja confere o pagamento e você acompanha em "Meu pedido".</p>
+                    <p id="cart-pay-hint" class="text-[11px] text-mutedSlate">Depois de enviar aparece o QR Code do PIX. Você tem 5 minutos para pagar e o pedido é confirmado sozinho.</p>
                 </div>
                 <p id="cart-order-status" class="hidden text-[11px] font-bold text-crimsonPrimary" role="status"></p>
                 <button id="cart-wa-fallback" type="button" onclick="openWhatsAppFallback()" class="hidden w-full py-2 px-3 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary hover:bg-crimsonLight font-bold text-xs transition-colors">Enviar pelo WhatsApp</button>
@@ -2168,7 +2168,6 @@
         ];
 
         const defaultSiteConfig = {
-            pix: { chave: 'branchesbreno8@gmail.com', nome: 'Casa dos Tecidos', cidade: 'Juruti' },
             adminPassword: '1234',
             announcement: 'ATELIER & VAREJO • @casadostecidos_juruti • Corte sob medida a partir de 0,5m • Enviamos para cidades vizinhas',
             heroBadge: 'Tradição Têxtil & Alta Costura',
@@ -3843,42 +3842,94 @@
             document.getElementById('cart-pay-change')?.classList.toggle('hidden', p.forma !== 'dinheiro');
             const hint = document.getElementById('cart-pay-hint');
             if (hint) hint.textContent = p.mode === 'pix_site'
-                ? 'Depois de enviar o pedido aparece o QR Code e o código copia e cola. A loja confere o pagamento e você acompanha em "Meu pedido".'
+                ? 'Depois de enviar aparece o QR Code do PIX. Você tem 5 minutos para pagar e o pedido é confirmado sozinho.'
                 : 'Você paga ao retirar na loja ou ao receber o pedido.';
         }
-        function pixConfig() {
-            const c = (siteConfig && siteConfig.pix && siteConfig.pix.chave) ? siteConfig.pix : defaultSiteConfig.pix;
-            return { chave: String(c.chave || '').trim(), nome: c.nome || 'Casa dos Tecidos', cidade: c.cidade || 'Juruti' };
+        // ---------- PIX pelo Mercado Pago: QR, copia e cola e prazo de 5 minutos ----------
+        const PIX_POLL_MS = 5000;
+        let pixWatch = null; // { codigo, tel4, el, onDone, expiraLocal, tick, poll, lastVerify, ended }
+        function stopPixWatch() {
+            if (pixWatch) { clearInterval(pixWatch.tick); clearInterval(pixWatch.poll); }
+            pixWatch = null;
         }
-        // Código PIX "copia e cola" (padrão BR Code do Banco Central), com valor e identificador do pedido
-        function pixPayload(valor, codigo) {
-            const c = pixConfig();
-            const clean = (s, n) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().toUpperCase().slice(0, n);
-            const f = (id, v) => id + String(v.length).padStart(2, '0') + v;
-            const conta = f('00', 'br.gov.bcb.pix') + f('01', c.chave);
-            const txid = ('CDT' + String(codigo || '').replace(/[^A-Za-z0-9]/g, '')).slice(0, 25) || '***';
-            let s = f('00', '01') + f('26', conta) + f('52', '0000') + f('53', '986')
-                + (valor > 0 ? f('54', Number(valor).toFixed(2)) : '') + f('58', 'BR')
-                + f('59', clean(c.nome, 25) || 'CASA DOS TECIDOS') + f('60', clean(c.cidade, 15) || 'JURUTI')
-                + f('62', f('05', txid)) + '6304';
-            let crc = 0xFFFF;
-            for (let i = 0; i < s.length; i++) {
-                crc ^= s.charCodeAt(i) << 8;
-                for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
-            }
-            return s + crc.toString(16).toUpperCase().padStart(4, '0');
-        }
-        function pixBlockHtml(valor, codigo) {
-            const code = pixPayload(valor, codigo);
-            let img = '';
-            try { const q = qrcode(0, 'M'); q.addData(code); q.make(); img = q.createDataURL(5, 2); } catch (e) { /* sem QR: fica o copia e cola */ }
+        function fmtLeft(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+        function pixBoxHtml(d) {
             return `<div class="rounded-2xl border-2 border-crimsonPrimary p-4 space-y-3 text-center">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-crimsonPrimary">Pague com PIX</p>
-                <p class="font-serif text-2xl font-bold text-inkBlack">${escTxt(formatCurrency(valor))}</p>
-                ${img ? `<img src="${img}" alt="QR Code PIX do pedido ${escTxt(codigo)}" class="mx-auto w-44 h-44" style="image-rendering:pixelated">` : ''}
-                <div class="flex gap-2"><input readonly value="${escTxt(code)}" class="pix-code flex-1 min-w-0 px-3 py-2 text-[11px] font-mono rounded-xl bg-softSurface border border-neutralBorder" aria-label="Código PIX copia e cola"><button type="button" onclick="copyPix(this)" class="px-4 py-2 rounded-xl bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite text-xs font-bold whitespace-nowrap">Copiar</button></div>
-                <p class="text-[11px] text-mutedSlate">Abra o app do seu banco, escolha PIX › Ler QR Code ou Copia e cola. A loja confere o pagamento e confirma em "Meu pedido".</p>
+                <div class="flex items-center justify-between gap-2"><p class="text-[11px] font-bold uppercase tracking-wider text-crimsonPrimary">Pague com PIX</p><p class="text-xs font-bold text-inkBlack">Tempo para pagar: <span data-pix-timer class="font-mono text-crimsonPrimary">5:00</span></p></div>
+                <p class="font-serif text-2xl font-bold text-inkBlack">${escTxt(formatCurrency(Number(d.valor) || 0))}</p>
+                ${d.qr_base64 ? `<img src="data:image/png;base64,${escTxt(d.qr_base64)}" alt="QR Code PIX do pedido ${escTxt(d.codigo)}" class="mx-auto w-48 h-48">` : ''}
+                <div class="flex gap-2"><input readonly value="${escTxt(d.copia_cola || '')}" class="pix-code flex-1 min-w-0 px-3 py-2 text-[11px] font-mono rounded-xl bg-softSurface border border-neutralBorder" aria-label="Código PIX copia e cola"><button type="button" onclick="copyPix(this)" class="px-4 py-2 rounded-xl bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite text-xs font-bold whitespace-nowrap">Copiar</button></div>
+                <p class="text-[11px] text-mutedSlate">Abra o app do seu banco › PIX › Ler QR Code ou Copia e cola. O pagamento é confirmado sozinho, em segundos. Se o tempo acabar, o pedido é cancelado.</p>
+                <p class="text-[11px] font-semibold text-mutedSlate flex items-center justify-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span> Aguardando o pagamento...</p>
             </div>`;
+        }
+        function pixPaidHtml() {
+            return `<div class="rounded-2xl p-5 bg-emerald-50 border border-emerald-200 text-center space-y-1"><p class="text-3xl">✓</p><p class="font-bold text-emerald-800">Pagamento aprovado!</p><p class="text-xs text-emerald-700">Seu pedido foi finalizado e já está com a loja. Acompanhe a separação em "Meu pedido".</p></div>`;
+        }
+        function pixExpiredHtml(canRetry) {
+            return `<div class="rounded-2xl p-5 bg-crimsonLight border border-crimsonPrimary/30 text-center space-y-2"><p class="font-bold text-crimsonDark">O tempo para pagar acabou</p><p class="text-xs text-crimsonDark/80">O pedido foi cancelado e nenhum valor foi cobrado.</p>${canRetry ? '<button type="button" onclick="retryLastOrder()" class="mt-1 py-2.5 px-5 rounded-full bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-bold text-xs">Fazer o pedido de novo</button>' : ''}</div>`;
+        }
+        // Mostra e acompanha o PIX de um pedido dentro de "el". onState(estado) é chamado com 'pago' ou 'cancelado'.
+        async function startPixWatch(el, codigo, tel4, onState) {
+            stopPixWatch();
+            const w = pixWatch = { codigo, tel4, el, onState, ended: false, lastVerify: 0 };
+            el.innerHTML = '<div class="rounded-2xl border border-neutralBorder p-5 text-center text-sm text-mutedSlate">Gerando o PIX...</div>';
+            el.classList.remove('hidden');
+            let d;
+            try { d = await window.CloudStore.pixOrder('criar', codigo, tel4); }
+            catch (e) {
+                if (pixWatch !== w) return;
+                el.innerHTML = `<div class="rounded-2xl border border-crimsonPrimary/40 p-4 text-center space-y-2"><p class="text-sm font-bold text-crimsonDark">${escTxt(e && e.userFacing ? e.message : 'Não foi possível gerar o PIX agora.')}</p><button type="button" class="py-2 px-4 rounded-full bg-crimsonPrimary text-pureWhite text-xs font-bold" data-pix-retry>Tentar de novo</button></div>`;
+                el.querySelector('[data-pix-retry]').onclick = () => startPixWatch(el, codigo, tel4, onState);
+                return;
+            }
+            if (pixWatch !== w) return;
+            applyPixState(w, d, true);
+        }
+        function applyPixState(w, d, first) {
+            if (w.ended || pixWatch !== w) return;
+            if (d.pago) { w.ended = true; stopPixWatch(); w.el.innerHTML = pixPaidHtml(); w.onState && w.onState('pago'); return; }
+            if (d.status === 'cancelado') { w.ended = true; stopPixWatch(); w.el.innerHTML = pixExpiredHtml(!!lastOrderCart); w.onState && w.onState('cancelado'); return; }
+            if (first) {
+                const skew = d.agora ? Date.now() - Date.parse(d.agora) : 0;
+                w.expiraLocal = d.expira_em ? Date.parse(d.expira_em) + skew : Date.now() + 5 * 60000;
+                w.el.innerHTML = pixBoxHtml(d);
+                const tick = () => {
+                    const left = w.expiraLocal - Date.now();
+                    const t = w.el.querySelector('[data-pix-timer]'); if (t) t.textContent = fmtLeft(left);
+                    if (left <= 0) checkPix(w, true);
+                };
+                tick();
+                w.tick = setInterval(tick, 1000);
+                w.poll = setInterval(() => checkPix(w, false), PIX_POLL_MS);
+            }
+        }
+        async function checkPix(w, atExpiry) {
+            if (w.ended || w.busy) return;
+            w.busy = true;
+            try {
+                // a consulta ao banco é leve; a cada 20 s (e ao vencer) pede para a função conferir no Mercado Pago
+                const useVerify = atExpiry || Date.now() - w.lastVerify > 20000;
+                let d;
+                if (useVerify) { w.lastVerify = Date.now(); d = await window.CloudStore.pixOrder('verificar', w.codigo, w.tel4); }
+                else {
+                    const o = await window.CloudStore.trackOrder(w.codigo, w.tel4);
+                    d = o ? { pago: !!o.pago_em, status: o.status } : null;
+                }
+                if (d) applyPixState(w, d, false);
+            } catch (e) { /* sem conexão: tenta de novo no próximo ciclo */ }
+            finally { w.busy = false; }
+        }
+        let lastOrderCart = null, lastOrderInfo = null;
+        function retryLastOrder() {
+            if (!lastOrderCart) return;
+            stopPixWatch();
+            cart = JSON.parse(JSON.stringify(lastOrderCart));
+            lastOrderCart = null;
+            updateCartUI();
+            closeOrderDone(); closeTrack();
+            toggleCartDrawer(true);
+            showToast('Seus tecidos voltaram para a lista. Confira e faça o pedido de novo.');
         }
         function copyPix(btn) {
             const inp = btn.parentElement.querySelector('.pix-code');
@@ -3977,6 +4028,7 @@
                 return;
             }
 
+            lastOrderCart = JSON.parse(JSON.stringify(cart));
             const waUrl = buildCartWhatsAppUrl(orderCode, customerName, customerNote);
             const tel4 = customerPhone.slice(-4);
             rememberOrder(orderCode, tel4);
@@ -3985,18 +4037,24 @@
             const noteEl = document.getElementById('cart-customer-note');
             if (noteEl) noteEl.value = '';
             toggleCartDrawer(false);
-            showOrderDone(orderCode, tel4, waUrl, customerName.split(' ')[0], pay.mode === 'pix_site' ? payTotal : 0);
+            showOrderDone(orderCode, tel4, waUrl, customerName.split(' ')[0], pay.mode === 'pix_site');
         }
 
         // ---------- Pedido feito ----------
-        function showOrderDone(code, tel4, waUrl, firstName, pixValue) {
+        function showOrderDone(code, tel4, waUrl, firstName, isPix) {
             document.getElementById('order-done-code').textContent = code;
-            document.getElementById('order-done-text').textContent = pixValue > 0
-                ? `Obrigado${firstName ? ', ' + firstName : ''}! Agora é só pagar o PIX abaixo. A loja confere o pagamento e o estoque e você acompanha tudo em "Meu pedido".`
+            const txt = document.getElementById('order-done-text');
+            const title = document.getElementById('order-done-title');
+            title.textContent = isPix ? 'Falta só o pagamento' : 'Pedido enviado!';
+            txt.textContent = isPix
+                ? `Obrigado${firstName ? ', ' + firstName : ''}! Pague o PIX abaixo em até 5 minutos. Assim que o pagamento cair, o pedido é finalizado sozinho.`
                 : `Obrigado${firstName ? ', ' + firstName : ''}! A loja vai conferir o estoque e o valor e confirmar seu pedido. Acompanhe por aqui, a qualquer momento, em "Meu pedido".`;
             const pixBox = document.getElementById('order-done-pix');
-            pixBox.innerHTML = pixValue > 0 ? pixBlockHtml(pixValue, code) : '';
-            pixBox.classList.toggle('hidden', !(pixValue > 0));
+            pixBox.innerHTML = ''; pixBox.classList.add('hidden');
+            if (isPix) startPixWatch(pixBox, code, tel4, (st) => {
+                if (st === 'pago') { title.textContent = 'Pedido finalizado!'; txt.textContent = 'Pagamento aprovado. A loja já está separando seu pedido.'; lastOrderCart = null; }
+                if (st === 'cancelado') { title.textContent = 'Pedido cancelado'; txt.textContent = 'O PIX não foi pago dentro de 5 minutos.'; }
+            });
             document.getElementById('order-done-wa').href = waUrl;
             document.getElementById('order-done-track').onclick = () => { closeOrderDone(); openTrack(code, tel4); };
             const m = document.getElementById('order-done-modal');
@@ -4004,6 +4062,7 @@
             document.getElementById('order-done-track').focus();
         }
         function closeOrderDone() {
+            if (pixWatch && pixWatch.el && pixWatch.el.id === 'order-done-pix') stopPixWatch();
             const m = document.getElementById('order-done-modal');
             m.classList.add('hidden'); m.classList.remove('flex');
         }
@@ -4038,6 +4097,7 @@
             const m = document.getElementById('track-modal');
             m.classList.add('hidden'); m.classList.remove('flex');
             clearInterval(trackTimer); trackCurrent = null;
+            if (pixWatch && pixWatch.el && pixWatch.el.id === 'track-pix') stopPixWatch();
             if (history.replaceState && location.hash.toLowerCase().startsWith('#pedido')) history.replaceState(null, '', location.pathname + location.search);
         }
         function renderRecentOrders() {
@@ -4129,8 +4189,10 @@
             let payBlock = '';
             if (o.pago_em) {
                 payBlock = `<div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200 text-sm"><p class="font-bold text-emerald-800">Pagamento confirmado</p><p class="text-xs text-emerald-700 mt-1">${o.pagamento === 'pix_site' ? 'PIX recebido' : 'Pago'} em ${escTxt(fmtDateTime(o.pago_em))}</p></div>`;
+            } else if (o.pagamento === 'pix_site' && o.expirado) {
+                payBlock = pixExpiredHtml(false);
             } else if (o.pagamento === 'pix_site' && !cancelled) {
-                payBlock = `<div class="space-y-2"><div class="rounded-2xl p-4 bg-softSurface border border-neutralBorder text-sm"><p class="font-bold text-inkBlack">Pagamento: PIX pelo site</p><p class="text-xs text-mutedSlate mt-1">Se você já pagou, aguarde: a loja confere o PIX e confirma aqui. Se ainda não pagou, use o QR Code ou o copia e cola.</p></div>${payValue > 0 ? pixBlockHtml(payValue, o.codigo) : ''}</div>`;
+                payBlock = '<div id="track-pix"></div>';
             } else if (!cancelled) {
                 const forma = PAY_LABEL[o.forma_pagamento] || 'a combinar';
                 payBlock = `<div class="rounded-2xl p-4 bg-softSurface border border-neutralBorder text-sm"><p class="font-bold text-inkBlack">Pagamento ${pickup ? 'na loja' : 'na entrega'}</p><p class="text-xs text-mutedSlate mt-1">${escTxt(forma)}${o.forma_pagamento === 'dinheiro' && Number(o.troco_para) > 0 ? ` · troco para ${escTxt(formatCurrency(Number(o.troco_para)))}` : ''}</p></div>`;
@@ -4149,6 +4211,11 @@
                     <a href="${wa}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold text-crimsonPrimary hover:underline">Falar com a loja sobre este pedido</a>
                 </div>`;
             res.classList.remove('hidden');
+            const tp = document.getElementById('track-pix');
+            if (tp) {
+                const tel4 = document.getElementById('track-tel').value.replace(/\D/g, '');
+                if (!(pixWatch && pixWatch.codigo === o.codigo && pixWatch.el === tp)) startPixWatch(tp, o.codigo, tel4, () => consultOrder(true));
+            } else if (pixWatch && pixWatch.el && pixWatch.el.closest && pixWatch.el.closest('#track-result')) stopPixWatch();
         }
 
         // 8.1 COMPROVANTE / ROMANEIO DE ORÇAMENTO IMPRIMÍVEL / PDF
