@@ -1752,193 +1752,399 @@
         // 1. DADOS PADRÃO DO CATÁLOGO (COM CARTELA DE CORES POR TECIDO)
         const defaultFabricsCatalog = [
             {
-                id: 'zibeline-seda',
-                name: 'Zibeline de Seda Pura',
-                category: 'Moda Festa & Alta Costura',
-                price: 129.90,
-                composition: '100% Seda Natural',
-                width: '1,40 m',
-                gsm: '220 g/m²',
-                drape: 'Estruturado com brilho acetinado nobre',
-                uses: 'Vestidos de noiva, madrinhas, saias volumosas e alta costura.',
-                care: 'Lavagem a seco profissional. Passar pelo avesso em temperatura branda.',
-                swatchClass: 'swatch-silk',
-                featured: true,
-                imageUrl: '',
-                colors: [
-                    { name: 'Rosa Pérola', hex: '#E8C5C1' },
-                    { name: 'Carmim Imperial', hex: '#C92519' },
-                    { name: 'Off-White Noiva', hex: '#F8F6F0' },
-                    { name: 'Preto Ônix', hex: '#1C1C21' },
-                    { name: 'Azul Marinho', hex: '#1E293B' }
+                "id": "crepe-amanda",
+                "name": "Crepe Amanda",
+                "category": "Festa & Elegância",
+                "price": 34.9,
+                "composition": "100% poliéster",
+                "width": "1,50 m",
+                "gsm": "",
+                "drape": "Leveza, caimento e elegância",
+                "uses": "Vestidos e macacões; blusas e camisas; alfaiataria e moda festa.",
+                "care": "",
+                "swatchClass": "swatch-crepe",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Preto",
+                        "hex": "#2A2A2C"
+                    },
+                    {
+                        "name": "Azul Royal",
+                        "hex": "#2545A6"
+                    },
+                    {
+                        "name": "Rosa Bebê",
+                        "hex": "#ECB4C2"
+                    },
+                    {
+                        "name": "Vinho",
+                        "hex": "#701C35"
+                    }
                 ]
             },
             {
-                id: 'linho-puro',
-                name: 'Linho Misto Rústico',
-                category: 'Algodão & Naturais',
-                price: 68.50,
-                composition: '55% Linho, 45% Viscose',
-                width: '1,42 m',
-                gsm: '195 g/m²',
-                drape: 'Leve estrutura com toque fresco e natural',
-                uses: 'Camisas, calças pantalonas, vestidos casuais e cortinas leves.',
-                care: 'Lavar à mão ou ciclo delicado. Secar à sombra para preservar as fibras.',
-                swatchClass: 'swatch-linen',
-                featured: true,
-                imageUrl: '',
-                colors: [
-                    { name: 'Cru Natural', hex: '#D8CFC2' },
-                    { name: 'Branco Neve', hex: '#F5F5F4' },
-                    { name: 'Verde Oliva', hex: '#6B7A5E' },
-                    { name: 'Terracota', hex: '#B4533C' },
-                    { name: 'Areia Dourada', hex: '#C7B299' }
+                "id": "malha-piquet",
+                "name": "Malha Piquet",
+                "category": "Malhas & Uniformes",
+                "price": 32.9,
+                "composition": "50% algodão · 50% poliéster",
+                "width": "1,80 m",
+                "gsm": "",
+                "drape": "Conforto e versatilidade",
+                "uses": "Camisas polo; uniformes e camisetas; vestidos casuais.",
+                "care": "",
+                "swatchClass": "swatch-knit",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Azul Royal",
+                        "hex": "#294CB0"
+                    },
+                    {
+                        "name": "Vermelho",
+                        "hex": "#C82533"
+                    },
+                    {
+                        "name": "Preto",
+                        "hex": "#232324"
+                    },
+                    {
+                        "name": "Branco",
+                        "hex": "#EFEFEE"
+                    }
                 ]
             },
             {
-                id: 'veludo-cotele',
-                name: 'Veludo Cotelê Carmim',
-                category: 'Decoração & Estofados',
-                price: 89.00,
-                composition: '88% Poliéster, 12% Poliamida',
-                width: '1,45 m',
-                gsm: '380 g/m²',
-                drape: 'Encorpado, macio e de alta resistência',
-                uses: 'Sofás, poltronas, almofadas decorativas e cabeceiras.',
-                care: 'Aspirar regularmente. Limpeza com pano úmido e sabão neutro.',
-                swatchClass: 'swatch-velvet',
-                featured: true,
-                imageUrl: '',
-                colors: [
-                    { name: 'Carmim Profundo', hex: '#8F1911' },
-                    { name: 'Cinza Grafite', hex: '#374151' },
-                    { name: 'Bege Aveia', hex: '#D6CCC2' },
-                    { name: 'Verde Esmeralda', hex: '#1B4332' }
+                "id": "tule-bordado-3d",
+                "name": "Tule Bordado 3D",
+                "category": "Festa & Elegância",
+                "price": 59.9,
+                "composition": "100% poliéster",
+                "width": "1,30 m",
+                "gsm": "",
+                "drape": "Flores em relevo que encantam",
+                "uses": "Vestidos de festa; debutantes e noivas; moda infantil.",
+                "care": "",
+                "swatchClass": "swatch-tulle",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Off White",
+                        "hex": "#EEE9E1"
+                    },
+                    {
+                        "name": "Azul Serenity",
+                        "hex": "#A9BFDD"
+                    },
+                    {
+                        "name": "Rosa",
+                        "hex": "#E8A4B4"
+                    },
+                    {
+                        "name": "Amarelo",
+                        "hex": "#EDD175"
+                    }
                 ]
             },
             {
-                id: 'crepe-patou',
-                name: 'Crepe Patou Italiano',
-                category: 'Alfaiataria',
-                price: 74.90,
-                composition: '96% Poliéster, 4% Elastano',
-                width: '1,48 m',
-                gsm: '240 g/m²',
-                drape: 'Caimento fluido com elasticidade sutil',
-                uses: 'Blazers, calças sociais, macacões e vestidos estruturados.',
-                care: 'Lavagem suave até 30°C. Não amassa com facilidade.',
-                swatchClass: 'swatch-crepe',
-                featured: false,
-                imageUrl: '',
-                colors: [
-                    { name: 'Off-White', hex: '#F4F1EA' },
-                    { name: 'Preto Clássico', hex: '#18181B' },
-                    { name: 'Vermelho Carmim', hex: '#C92519' },
-                    { name: 'Caramelo', hex: '#9A5B32' }
+                "id": "flanela-infantil",
+                "name": "Flanela Infantil",
+                "category": "Algodão",
+                "price": 22.9,
+                "composition": "100% algodão",
+                "width": "0,80 m",
+                "gsm": "",
+                "drape": "Maciez que abraça",
+                "uses": "Roupinhas de bebê; cueiros e mantas; pijamas e fraldas.",
+                "care": "",
+                "swatchClass": "swatch-cotton",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Rosa Bebê",
+                        "hex": "#EFC5D0"
+                    },
+                    {
+                        "name": "Azul Bebê",
+                        "hex": "#BBD5EA"
+                    },
+                    {
+                        "name": "Lilás",
+                        "hex": "#D3C2E6"
+                    },
+                    {
+                        "name": "Amarelo Bebê",
+                        "hex": "#F1E0A3"
+                    }
                 ]
             },
             {
-                id: 'la-fria',
-                name: 'Lã Fria Risca de Giz',
-                category: 'Alfaiataria',
-                price: 118.00,
-                composition: '70% Lã Virgem, 30% Poliéster',
-                width: '1,50 m',
-                gsm: '260 g/m²',
-                drape: 'Nobre, térmico e impecável para costura fina',
-                uses: 'Ternos, costumes masculinos, saias lápis e coletes.',
-                care: 'Somente lavagem a seco. Utilizar vaporizador.',
-                swatchClass: 'swatch-wool',
-                featured: false,
-                imageUrl: '',
-                colors: [
-                    { name: 'Grafite Urbano', hex: '#334155' },
-                    { name: 'Azul Marinho', hex: '#1E293B' },
-                    { name: 'Preto Nobre', hex: '#111827' },
-                    { name: 'Cinza Chumbo', hex: '#52525B' }
+                "id": "chita",
+                "name": "Chita",
+                "category": "Algodão",
+                "price": 19.9,
+                "composition": "100% algodão",
+                "width": "1,40 m",
+                "gsm": "",
+                "drape": "Cor e alegria para suas ideias",
+                "uses": "Decoração de festas; festas juninas; almofadas e cortinas.",
+                "care": "",
+                "swatchClass": "swatch-cotton",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Fundo Azul",
+                        "hex": "#346FB8"
+                    },
+                    {
+                        "name": "Fundo Amarelo",
+                        "hex": "#ECBE3B"
+                    },
+                    {
+                        "name": "Fundo Vermelho",
+                        "hex": "#C9343A"
+                    },
+                    {
+                        "name": "Fundo Verde",
+                        "hex": "#3A8957"
+                    }
                 ]
             },
             {
-                id: 'tricoline-egipcio',
-                name: 'Tricoline Algodão Egípcio',
-                category: 'Algodão & Naturais',
-                price: 54.00,
-                composition: '100% Algodão Fio 60',
-                width: '1,50 m',
-                gsm: '130 g/m²',
-                drape: 'Toque sedoso, respirável e firme',
-                uses: 'Camisaria masculina e feminina, vestidos infantis e enxovais.',
-                care: 'Lavável à máquina. Passar com ferro a vapor.',
-                swatchClass: 'swatch-cotton',
-                featured: false,
-                imageUrl: '',
-                colors: [
-                    { name: 'Branco Puro', hex: '#FFFFFF' },
-                    { name: 'Azul Celeste', hex: '#BFDBFE' },
-                    { name: 'Rosa Quartzo', hex: '#FCE7F3' },
-                    { name: 'Carmim Suave', hex: '#FCA5A5' }
+                "id": "viscolinho",
+                "name": "Viscolinho",
+                "category": "Linho & Viscose",
+                "price": 21.9,
+                "composition": "98% viscose · 2% linho",
+                "width": "1,45 m",
+                "gsm": "",
+                "drape": "Leveza que encanta",
+                "uses": "Vestidos e saias; calças e conjuntos leves; peças do dia a dia.",
+                "care": "",
+                "swatchClass": "swatch-linen",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Off White",
+                        "hex": "#EEE9DF"
+                    },
+                    {
+                        "name": "Rosa Chiclete",
+                        "hex": "#E0598B"
+                    },
+                    {
+                        "name": "Vermelho",
+                        "hex": "#C22D3A"
+                    },
+                    {
+                        "name": "Azul Marinho",
+                        "hex": "#222C4C"
+                    }
                 ]
             },
             {
-                id: 'jacquard-geometrico',
-                name: 'Jacquard Geométrico',
-                category: 'Decoração & Estofados',
-                price: 82.50,
-                composition: '62% Algodão, 38% Poliéster',
-                width: '1,45 m',
-                gsm: '340 g/m²',
-                drape: 'Trama dupla encorpada com relevo',
-                uses: 'Poltronas de destaque, jogos americanos, cortinas e almofadas.',
-                care: 'Lavar à mão com água fria. Não utilizar alvejante.',
-                swatchClass: 'swatch-jacquard',
-                featured: true,
-                imageUrl: '',
-                colors: [
-                    { name: 'Rubi & Gelo', hex: '#E2E8F0' },
-                    { name: 'Areia & Carvão', hex: '#D6D3D1' },
-                    { name: 'Carmim & Branco', hex: '#F3D1CE' }
+                "id": "musseline",
+                "name": "Musseline",
+                "category": "Festa & Elegância",
+                "price": 29.9,
+                "composition": "100% poliéster",
+                "width": "1,50 m",
+                "gsm": "",
+                "drape": "Leveza que inspira",
+                "uses": "Vestidos e saídas de praia; lenços e echarpes; decoração delicada.",
+                "care": "",
+                "swatchClass": "swatch-silk",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Azul Marinho",
+                        "hex": "#2A3755"
+                    },
+                    {
+                        "name": "Caramelo",
+                        "hex": "#B1743D"
+                    },
+                    {
+                        "name": "Verde Esmeralda",
+                        "hex": "#2B7A5E"
+                    },
+                    {
+                        "name": "Preto",
+                        "hex": "#2A2A2C"
+                    }
                 ]
             },
             {
-                id: 'tule-frances',
-                name: 'Tule Francês Point d’Esprit',
-                category: 'Moda Festa & Alta Costura',
-                price: 62.00,
-                composition: '100% Poliamida Fina',
-                width: '1,50 m',
-                gsm: '45 g/m²',
-                drape: 'Transparência delicada com poás sutis',
-                uses: 'Mangas bufantes, véus, sobreposições e detalhes românticos.',
-                care: 'Lavar delicadamente à mão. Não torcer.',
-                swatchClass: 'swatch-tulle',
-                featured: false,
-                imageUrl: '',
-                colors: [
-                    { name: 'Nude Pele', hex: '#F3E5D8' },
-                    { name: 'Branco Cristal', hex: '#F9FAFB' },
-                    { name: 'Preto Transparente', hex: '#27272A' },
-                    { name: 'Vermelho Rubi', hex: '#C92519' }
+                "id": "linho-misto",
+                "name": "Linho Misto",
+                "category": "Linho & Viscose",
+                "price": 39.9,
+                "composition": "55% linho · 43% viscose · 2% elastano",
+                "width": "1,40 m",
+                "gsm": "",
+                "drape": "Naturalidade e elegância",
+                "uses": "Roupas leves e elegantes; toalhas e jogos americanos; almofadas e cortinas.",
+                "care": "",
+                "swatchClass": "swatch-linen",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Cru",
+                        "hex": "#E1D6BF"
+                    },
+                    {
+                        "name": "Verde Musgo",
+                        "hex": "#5C6B3C"
+                    },
+                    {
+                        "name": "Terracota",
+                        "hex": "#B4593A"
+                    },
+                    {
+                        "name": "Cinza",
+                        "hex": "#8B8B89"
+                    }
                 ]
             },
             {
-                id: 'malha-viscolycra',
-                name: 'Malha Viscolycra Premium',
-                category: 'Malharia',
-                price: 42.90,
-                composition: '94% Viscose, 6% Elastano',
-                width: '1,60 m',
-                gsm: '185 g/m²',
-                drape: 'Ultra macia, fresca e com excelente elasticidade',
-                uses: 'Blusas básicas, vestidos drapeados, moda resort e homewear.',
-                care: 'Lavar em ciclo suave. Secar na horizontal.',
-                swatchClass: 'swatch-knit',
-                featured: false,
-                imageUrl: '',
-                colors: [
-                    { name: 'Carmim Intenso', hex: '#C92519' },
-                    { name: 'Preto Básico', hex: '#18181B' },
-                    { name: 'Branco Off', hex: '#F8FAFC' },
-                    { name: 'Verde Musgo', hex: '#3F6212' }
+                "id": "linho-rustico",
+                "name": "Linho Rústico",
+                "category": "Linho & Viscose",
+                "price": 27.9,
+                "composition": "Linho misto",
+                "width": "1,40 m",
+                "gsm": "",
+                "drape": "Toque rústico e sofisticado",
+                "uses": "Decoração e cortinas; artesanato; peças de moda.",
+                "care": "",
+                "swatchClass": "swatch-linen",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Cru",
+                        "hex": "#D9CDB7"
+                    },
+                    {
+                        "name": "Rosa Antigo",
+                        "hex": "#CB9790"
+                    },
+                    {
+                        "name": "Prata",
+                        "hex": "#B4B4B1"
+                    },
+                    {
+                        "name": "Azul Petróleo",
+                        "hex": "#315763"
+                    }
+                ]
+            },
+            {
+                "id": "tricoline-liso",
+                "name": "Tricoline Liso",
+                "category": "Algodão",
+                "price": 29.9,
+                "composition": "100% algodão",
+                "width": "1,50 m",
+                "gsm": "",
+                "drape": "O clássico 100% algodão",
+                "uses": "Camisas e vestidos; patchwork e artesanato; roupas infantis.",
+                "care": "",
+                "swatchClass": "swatch-cotton",
+                "featured": true,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Branco",
+                        "hex": "#F3F3F1"
+                    },
+                    {
+                        "name": "Vermelho",
+                        "hex": "#C82533"
+                    },
+                    {
+                        "name": "Verde Bandeira",
+                        "hex": "#1F884C"
+                    },
+                    {
+                        "name": "Azul Marinho",
+                        "hex": "#232D4D"
+                    }
+                ]
+            },
+            {
+                "id": "oxford-liso",
+                "name": "Oxford Liso",
+                "category": "Malhas & Uniformes",
+                "price": 13.9,
+                "composition": "100% poliéster",
+                "width": "1,50 m",
+                "gsm": "",
+                "drape": "Resistente e econômico",
+                "uses": "Uniformes; toalhas de mesa e decoração; sublimação.",
+                "care": "",
+                "swatchClass": "swatch-cotton",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Branco",
+                        "hex": "#EEEEEC"
+                    },
+                    {
+                        "name": "Preto",
+                        "hex": "#222223"
+                    },
+                    {
+                        "name": "Azul Royal",
+                        "hex": "#294CB0"
+                    },
+                    {
+                        "name": "Amarelo Ouro",
+                        "hex": "#E3AF2D"
+                    }
+                ]
+            },
+            {
+                "id": "viscose-estampada",
+                "name": "Viscose Estampada",
+                "category": "Linho & Viscose",
+                "price": 24.9,
+                "composition": "100% viscose",
+                "width": "1,45 m",
+                "gsm": "",
+                "drape": "Fluidez e frescor",
+                "uses": "Vestidos e saias; blusas e kimonos; calças pantalona.",
+                "care": "",
+                "swatchClass": "swatch-silk",
+                "featured": false,
+                "imageUrl": "",
+                "colors": [
+                    {
+                        "name": "Fundo Preto",
+                        "hex": "#2A2A2C"
+                    },
+                    {
+                        "name": "Fundo Off White",
+                        "hex": "#E8E2D8"
+                    },
+                    {
+                        "name": "Fundo Verde Oliva",
+                        "hex": "#6B7045"
+                    },
+                    {
+                        "name": "Fundo Azul",
+                        "hex": "#39619E"
+                    }
                 ]
             }
         ];
@@ -1991,8 +2197,8 @@
                 title: 'Vestido de Gala & Madrinha',
                 author: 'Atelier Alta Costura — Santarém',
                 desc: 'Modelagem estruturada com saia evasê e brilho acetinado impecável para eventos noturnos.',
-                fabricId: 'zibeline-seda',
-                colorHex: '#C92519',
+                fabricId: 'crepe-amanda',
+                colorHex: '#701C35',
                 imageUrl: ''
             },
             {
@@ -2000,8 +2206,8 @@
                 title: 'Conjunto Alfaiataria Linho',
                 author: 'Costura Sob Medida — Juruti',
                 desc: 'Caimento fresco e elegante para o clima amazônico, unindo conforto térmico e sofisticação.',
-                fabricId: 'linho-puro',
-                colorHex: '#D8CFC2',
+                fabricId: 'linho-misto',
+                colorHex: '#E1D6BF',
                 imageUrl: ''
             },
             {
@@ -2009,8 +2215,8 @@
                 title: 'Living & Poltronas Decorativas',
                 author: 'Projeto Interiores — Região',
                 desc: 'Revestimento encorpado de toque macio e alta durabilidade para salas e ambientes residenciais.',
-                fabricId: 'veludo-cotele',
-                colorHex: '#8F1911',
+                fabricId: 'linho-rustico',
+                colorHex: '#315763',
                 imageUrl: ''
             }
         ];
@@ -2033,18 +2239,18 @@
 
         // Estado do Provador Composê (3 slots)
         let composeSlots = [
-            { role: '1. Tecido Principal', fabricId: 'zibeline-seda', colorIndex: 1 },
-            { role: '2. Forro / Complemento', fabricId: 'crepe-patou', colorIndex: 0 },
-            { role: '3. Detalhe / Sobrepor', fabricId: 'tule-frances', colorIndex: 3 }
+            { role: '1. Tecido Principal', fabricId: 'crepe-amanda', colorIndex: 3 },
+            { role: '2. Forro / Complemento', fabricId: 'musseline', colorIndex: 1 },
+            { role: '3. Detalhe / Sobrepor', fabricId: 'tule-bordado-3d', colorIndex: 0 }
         ];
 
         // Estado da Bandeira de Amostras Físicas (5 slots)
         let sampleFlagSlots = [
-            { fabricId: 'zibeline-seda', colorIndex: 1 },
-            { fabricId: 'linho-puro', colorIndex: 0 },
-            { fabricId: 'crepe-patou', colorIndex: 0 },
-            { fabricId: 'veludo-cotele', colorIndex: 0 },
-            { fabricId: 'tricoline-egipcio', colorIndex: 0 }
+            { fabricId: 'crepe-amanda', colorIndex: 3 },
+            { fabricId: 'linho-misto', colorIndex: 0 },
+            { fabricId: 'tricoline-liso', colorIndex: 1 },
+            { fabricId: 'viscolinho', colorIndex: 1 },
+            { fabricId: 'tule-bordado-3d', colorIndex: 0 }
         ];
 
         const CMS_FABRICS_KEY = 'casa_dos_tecidos_cms_fabrics_v1';
@@ -2773,7 +2979,7 @@
                                     ${fabric.category}
                                 </span>
                                 <span class="self-end px-3 py-1 rounded-full bg-pureWhite/95 text-inkBlack text-[11px] font-semibold shadow-xs">
-                                    Cor: ${activeColor.name} &bull; ${fabric.gsm}
+                                    Cor: ${activeColor.name}${fabric.gsm ? ' &bull; ' + fabric.gsm : ''}
                                 </span>
                             </div>
 
@@ -3125,10 +3331,10 @@
             document.getElementById('modal-fabric-price').textContent = formatCurrency(fabric.price);
             document.getElementById('modal-composition').textContent = fabric.composition;
             document.getElementById('modal-width').textContent = fabric.width;
-            document.getElementById('modal-gsm').textContent = fabric.gsm;
+            document.getElementById('modal-gsm').textContent = fabric.gsm || '—';
             document.getElementById('modal-drape').textContent = fabric.drape;
             document.getElementById('modal-uses').textContent = fabric.uses;
-            document.getElementById('modal-care').textContent = fabric.care;
+            document.getElementById('modal-care').textContent = fabric.care || 'Tire suas dúvidas sobre lavagem pelo WhatsApp da loja.';
             document.getElementById('modal-meters-value').textContent = formatMeters(currentModalMeters);
 
             updateModalColorDisplay(fabric, activeColorIdx);
@@ -4770,7 +4976,7 @@
                 { label: 'Categoria', getVal: f => f.category },
                 { label: 'Preço por Metro', getVal: f => `<strong class="text-crimsonPrimary text-sm">${formatCurrency(f.price)}</strong>` },
                 { label: 'Composição', getVal: f => f.composition },
-                { label: 'Gramatura', getVal: f => `<strong>${f.gsm}</strong>` },
+                { label: 'Gramatura', getVal: f => `<strong>${f.gsm || '—'}</strong>` },
                 { label: 'Largura do Rolo', getVal: f => f.width },
                 { label: 'Caimento', getVal: f => f.drape },
                 { label: 'Cores Disponíveis', getVal: f => `${f.colors.length} opções` },
@@ -4887,7 +5093,7 @@
         function buildStoreSystemPrompt() {
             const catalogLines = fabricsCatalog.map(f => {
                 const colors = f.colors.map(c => c.name).join(', ');
-                return `- ${f.name} (${f.category}): R$ ${f.price.toFixed(2)}/m | Composição: ${f.composition} | Largura: ${f.width} | Gramatura: ${f.gsm} | Caimento: ${f.drape} | Cores: ${colors} | Uso: ${f.uses}`;
+                return `- ${f.name} (${f.category}): R$ ${f.price.toFixed(2)}/m | Composição: ${f.composition} | Largura: ${f.width} ${f.gsm ? ` | Gramatura: ${f.gsm}` : ''} | Caimento: ${f.drape} | Cores: ${colors} | Uso: ${f.uses}`;
             }).join('\n');
 
             return `Você é o Carretel, mascote e consultor têxtil virtual da loja "Casa dos Tecidos" (${siteConfig.instagramHandle}).
@@ -4957,7 +5163,7 @@ ${catalogLines}`;
                 const colorsList = matched.colors.map(c => c.name).join(', ');
                 return {
                     fabric: matched,
-                    text: `O **${matched.name}** (${matched.category}) sai a **${formatCurrency(matched.price)}/m** (largura **${matched.width}**, gramatura **${matched.gsm}**). Disponível nas cores: **${colorsList}**. Ideal para: ${matched.uses}`
+                    text: `O **${matched.name}** (${matched.category}) sai a **${formatCurrency(matched.price)}/m** (largura **${matched.width}**${matched.gsm ? `, gramatura **${matched.gsm}**` : ''}). Disponível nas cores: **${colorsList}**. Ideal para: ${matched.uses}`
                 };
             }
 
