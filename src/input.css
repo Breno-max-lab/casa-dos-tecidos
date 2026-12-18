@@ -311,3 +311,11 @@ html { scroll-padding-top: 5.5rem; }
 
 .back-to-top:focus { outline: none; }
 .back-to-top:focus-visible { outline: 3px solid rgba(201, 37, 25, .45); outline-offset: 3px; }
+
+/* escolha de pagamento no carrinho */
+.pay-opt { position: relative; display: block; cursor: pointer; }
+.pay-opt input { position: absolute; opacity: 0; pointer-events: none; }
+.pay-opt span { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: .6rem .75rem; border-radius: .9rem; border: 1px solid #E5E7EB; background: #F8F9FA; font-size: 12px; color: #111827; transition: border-color .2s, background-color .2s, box-shadow .2s; }
+.pay-opt small { font-size: 10.5px; color: #6B7280; }
+.pay-opt input:checked + span { border-color: #C92519; background: #FDF2F1; box-shadow: 0 0 0 1px #C92519; }
+.pay-opt input:focus-visible + span { outline: 2px solid #C92519; outline-offset: 2px; }

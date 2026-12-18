@@ -819,7 +819,7 @@
     <!-- Modal de Login / Acesso ao Painel Administrativo -->
     <!-- Pedido feito: código e acompanhamento -->
     <div id="order-done-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-inkBlack/60 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="order-done-title">
-        <div class="bg-pureWhite w-full max-w-md rounded-3xl p-7 shadow-2xl border border-neutralBorder space-y-5 text-center">
+        <div class="bg-pureWhite w-full max-w-md rounded-3xl p-7 shadow-2xl border border-neutralBorder space-y-5 text-center max-h-[92vh] overflow-y-auto">
             <div class="w-14 h-14 mx-auto rounded-full bg-crimsonLight text-crimsonPrimary flex items-center justify-center">
                 <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
             </div>
@@ -832,6 +832,7 @@
                 <p id="order-done-code" class="font-mono text-3xl font-bold tracking-widest text-crimsonPrimary mt-1"></p>
                 <p class="text-[11px] text-mutedSlate mt-1">Para consultar, use este número e os 4 últimos dígitos do seu telefone.</p>
             </div>
+            <div id="order-done-pix" class="hidden"></div>
             <div class="space-y-2">
                 <button id="order-done-track" type="button" class="w-full py-3.5 px-5 rounded-full bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite font-bold text-sm shadow-crimson transition-all">Acompanhar meu pedido</button>
                 <a id="order-done-wa" href="#" target="_blank" rel="noopener" class="w-full py-2.5 px-5 rounded-full bg-pureWhite border border-neutralBorder text-inkBlack hover:border-crimsonPrimary hover:text-crimsonPrimary font-semibold text-xs transition-colors flex items-center justify-center gap-2"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2z"/></svg><span>Falar com a loja no WhatsApp (opcional)</span></a>
@@ -1561,6 +1562,23 @@
                 <input id="cart-customer-name" type="text" autocomplete="name" maxlength="80" placeholder="Seu nome" class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack placeholder:text-mutedSlate focus:outline-none focus:border-crimsonPrimary" />
                 <input id="cart-customer-phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="WhatsApp com DDD (ex.: 93 99999-0000)" class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack placeholder:text-mutedSlate focus:outline-none focus:border-crimsonPrimary" />
                 <textarea id="cart-customer-note" rows="2" maxlength="500" placeholder="Observação (opcional): melhor horário, ponto de referência..." class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack placeholder:text-mutedSlate focus:outline-none focus:border-crimsonPrimary"></textarea>
+                <div class="pt-1 space-y-2" id="cart-pay-box">
+                    <p class="text-[11px] font-bold text-inkBlack">Como prefere pagar?</p>
+                    <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-label="Forma de pagamento">
+                        <label class="pay-opt"><input type="radio" name="cart-pay" value="pix_site" onchange="updatePayChoice()" checked><span><b>PIX agora</b><small>pelo site, com QR Code</small></span></label>
+                        <label class="pay-opt"><input type="radio" name="cart-pay" value="na_loja" onchange="updatePayChoice()"><span><b>Na loja ou na entrega</b><small>dinheiro, PIX ou cartão</small></span></label>
+                    </div>
+                    <div id="cart-pay-later" class="hidden space-y-2">
+                        <select id="cart-pay-method" onchange="updatePayChoice()" class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack focus:outline-none focus:border-crimsonPrimary">
+                            <option value="dinheiro">Dinheiro</option>
+                            <option value="pix">PIX na hora</option>
+                            <option value="debito">Cartão de débito</option>
+                            <option value="credito">Cartão de crédito</option>
+                        </select>
+                        <input id="cart-pay-change" type="text" inputmode="decimal" maxlength="10" placeholder="Troco para quanto? (opcional, ex.: 100)" class="w-full px-3 py-2 text-xs rounded-xl bg-softSurface border border-neutralBorder text-inkBlack placeholder:text-mutedSlate focus:outline-none focus:border-crimsonPrimary" />
+                    </div>
+                    <p id="cart-pay-hint" class="text-[11px] text-mutedSlate">Depois de enviar o pedido aparece o QR Code e o código copia e cola. A loja confere o pagamento e você acompanha em "Meu pedido".</p>
+                </div>
                 <p id="cart-order-status" class="hidden text-[11px] font-bold text-crimsonPrimary" role="status"></p>
                 <button id="cart-wa-fallback" type="button" onclick="openWhatsAppFallback()" class="hidden w-full py-2 px-3 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary hover:bg-crimsonLight font-bold text-xs transition-colors">Enviar pelo WhatsApp</button>
             </div>
@@ -1569,7 +1587,7 @@
                 <span id="cart-send-label">Fazer Pedido</span>
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>
             </button>
-            <p class="text-[11px] text-mutedSlate text-center -mt-1">A loja confere estoque e valor e confirma. Você acompanha tudo em <a href="#pedido" class="font-bold text-crimsonPrimary hover:underline">Meu pedido</a>.</p>
+            <p class="text-[11px] text-mutedSlate text-center -mt-1">A loja confere estoque e pagamento e confirma. Você acompanha tudo em <a href="#pedido" class="font-bold text-crimsonPrimary hover:underline">Meu pedido</a>.</p>
 
             <div class="grid grid-cols-2 gap-2">
                 <button onclick="printOrderRomaneio()" class="py-2.5 px-3 rounded-full bg-pureWhite border border-crimsonPrimary text-crimsonPrimary hover:bg-crimsonLight font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
@@ -2150,6 +2168,7 @@
         ];
 
         const defaultSiteConfig = {
+            pix: { chave: 'branchesbreno8@gmail.com', nome: 'Casa dos Tecidos', cidade: 'Juruti' },
             adminPassword: '1234',
             announcement: 'ATELIER & VAREJO • @casadostecidos_juruti • Corte sob medida a partir de 0,5m • Enviamos para cidades vizinhas',
             heroBadge: 'Tradição Têxtil & Alta Costura',
@@ -3809,6 +3828,65 @@
             return `https://wa.me/${storeWhatsApp()}?text=${message}`;
         }
         function storeWhatsApp() { return (siteConfig.whatsappNumber || '5593991609461').replace(/\D/g, ''); }
+        // ---------- Pagamento: PIX pelo site ou na loja/entrega ----------
+        const PAY_LABEL = { dinheiro: 'Dinheiro', pix: 'PIX', debito: 'Cartão de débito', credito: 'Cartão de crédito' };
+        function getPayChoice() {
+            const mode = document.querySelector('input[name="cart-pay"]:checked')?.value || 'pix_site';
+            const forma = mode === 'pix_site' ? 'pix' : (document.getElementById('cart-pay-method')?.value || 'dinheiro');
+            const raw = (document.getElementById('cart-pay-change')?.value || '').replace(/[^\d,.]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.');
+            const troco = mode === 'na_loja' && forma === 'dinheiro' && raw ? Math.round(parseFloat(raw) * 100) / 100 : null;
+            return { mode, forma, troco: troco > 0 ? troco : null };
+        }
+        function updatePayChoice() {
+            const p = getPayChoice();
+            document.getElementById('cart-pay-later')?.classList.toggle('hidden', p.mode !== 'na_loja');
+            document.getElementById('cart-pay-change')?.classList.toggle('hidden', p.forma !== 'dinheiro');
+            const hint = document.getElementById('cart-pay-hint');
+            if (hint) hint.textContent = p.mode === 'pix_site'
+                ? 'Depois de enviar o pedido aparece o QR Code e o código copia e cola. A loja confere o pagamento e você acompanha em "Meu pedido".'
+                : 'Você paga ao retirar na loja ou ao receber o pedido.';
+        }
+        function pixConfig() {
+            const c = (siteConfig && siteConfig.pix && siteConfig.pix.chave) ? siteConfig.pix : defaultSiteConfig.pix;
+            return { chave: String(c.chave || '').trim(), nome: c.nome || 'Casa dos Tecidos', cidade: c.cidade || 'Juruti' };
+        }
+        // Código PIX "copia e cola" (padrão BR Code do Banco Central), com valor e identificador do pedido
+        function pixPayload(valor, codigo) {
+            const c = pixConfig();
+            const clean = (s, n) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 ]/g, '').trim().toUpperCase().slice(0, n);
+            const f = (id, v) => id + String(v.length).padStart(2, '0') + v;
+            const conta = f('00', 'br.gov.bcb.pix') + f('01', c.chave);
+            const txid = ('CDT' + String(codigo || '').replace(/[^A-Za-z0-9]/g, '')).slice(0, 25) || '***';
+            let s = f('00', '01') + f('26', conta) + f('52', '0000') + f('53', '986')
+                + (valor > 0 ? f('54', Number(valor).toFixed(2)) : '') + f('58', 'BR')
+                + f('59', clean(c.nome, 25) || 'CASA DOS TECIDOS') + f('60', clean(c.cidade, 15) || 'JURUTI')
+                + f('62', f('05', txid)) + '6304';
+            let crc = 0xFFFF;
+            for (let i = 0; i < s.length; i++) {
+                crc ^= s.charCodeAt(i) << 8;
+                for (let b = 0; b < 8; b++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+            }
+            return s + crc.toString(16).toUpperCase().padStart(4, '0');
+        }
+        function pixBlockHtml(valor, codigo) {
+            const code = pixPayload(valor, codigo);
+            let img = '';
+            try { const q = qrcode(0, 'M'); q.addData(code); q.make(); img = q.createDataURL(5, 2); } catch (e) { /* sem QR: fica o copia e cola */ }
+            return `<div class="rounded-2xl border-2 border-crimsonPrimary p-4 space-y-3 text-center">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-crimsonPrimary">Pague com PIX</p>
+                <p class="font-serif text-2xl font-bold text-inkBlack">${escTxt(formatCurrency(valor))}</p>
+                ${img ? `<img src="${img}" alt="QR Code PIX do pedido ${escTxt(codigo)}" class="mx-auto w-44 h-44" style="image-rendering:pixelated">` : ''}
+                <div class="flex gap-2"><input readonly value="${escTxt(code)}" class="pix-code flex-1 min-w-0 px-3 py-2 text-[11px] font-mono rounded-xl bg-softSurface border border-neutralBorder" aria-label="Código PIX copia e cola"><button type="button" onclick="copyPix(this)" class="px-4 py-2 rounded-xl bg-crimsonPrimary hover:bg-crimsonDark text-pureWhite text-xs font-bold whitespace-nowrap">Copiar</button></div>
+                <p class="text-[11px] text-mutedSlate">Abra o app do seu banco, escolha PIX › Ler QR Code ou Copia e cola. A loja confere o pagamento e confirma em "Meu pedido".</p>
+            </div>`;
+        }
+        function copyPix(btn) {
+            const inp = btn.parentElement.querySelector('.pix-code');
+            const done = () => { const t = btn.textContent; btn.textContent = 'Copiado!'; setTimeout(() => { btn.textContent = t; }, 1800); };
+            if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(inp.value).then(done).catch(() => { inp.select(); document.execCommand('copy'); done(); });
+            else { inp.select(); document.execCommand('copy'); done(); }
+        }
+
         function getCartDelivery() {
             const cities = Array.isArray(siteConfig.regionalCities) && siteConfig.regionalCities.length > 0 ? siteConfig.regionalCities : defaultSiteConfig.regionalCities;
             const cityIdx = parseInt(document.getElementById('cart-destination-city')?.value || '0', 10);
@@ -3852,6 +3930,8 @@
 
             const totals = getCartTotals();
             const d = getCartDelivery();
+            const pay = getPayChoice();
+            const payTotal = Math.round(totals.finalTotal * 100) / 100;
             if (sendBtn) sendBtn.disabled = true;
             if (sendLabel) sendLabel.textContent = 'Enviando pedido...';
             fallbackBtn?.classList.add('hidden');
@@ -3877,7 +3957,10 @@
                     subtotal: Math.round((totals.fabricSubtotal + totals.sampleKitsTotal) * 100) / 100,
                     desconto: Math.round(totals.discountAmount * 100) / 100,
                     frete: Math.round(totals.shippingCost * 100) / 100,
-                    total: Math.round(totals.finalTotal * 100) / 100
+                    total: Math.round(totals.finalTotal * 100) / 100,
+                    pagamento: pay.mode,
+                    forma: pay.forma,
+                    troco: pay.troco
                 });
                 if (!orderCode) failMsg = 'Não recebemos o número do pedido.';
             } catch (err) {
@@ -3902,14 +3985,18 @@
             const noteEl = document.getElementById('cart-customer-note');
             if (noteEl) noteEl.value = '';
             toggleCartDrawer(false);
-            showOrderDone(orderCode, tel4, waUrl, customerName.split(' ')[0]);
+            showOrderDone(orderCode, tel4, waUrl, customerName.split(' ')[0], pay.mode === 'pix_site' ? payTotal : 0);
         }
 
         // ---------- Pedido feito ----------
-        function showOrderDone(code, tel4, waUrl, firstName) {
+        function showOrderDone(code, tel4, waUrl, firstName, pixValue) {
             document.getElementById('order-done-code').textContent = code;
-            document.getElementById('order-done-text').textContent =
-                `Obrigado${firstName ? ', ' + firstName : ''}! A loja vai conferir o estoque e o valor e confirmar seu pedido. Acompanhe por aqui, a qualquer momento, em "Meu pedido".`;
+            document.getElementById('order-done-text').textContent = pixValue > 0
+                ? `Obrigado${firstName ? ', ' + firstName : ''}! Agora é só pagar o PIX abaixo. A loja confere o pagamento e o estoque e você acompanha tudo em "Meu pedido".`
+                : `Obrigado${firstName ? ', ' + firstName : ''}! A loja vai conferir o estoque e o valor e confirmar seu pedido. Acompanhe por aqui, a qualquer momento, em "Meu pedido".`;
+            const pixBox = document.getElementById('order-done-pix');
+            pixBox.innerHTML = pixValue > 0 ? pixBlockHtml(pixValue, code) : '';
+            pixBox.classList.toggle('hidden', !(pixValue > 0));
             document.getElementById('order-done-wa').href = waUrl;
             document.getElementById('order-done-track').onclick = () => { closeOrderDone(); openTrack(code, tel4); };
             const m = document.getElementById('order-done-modal');
@@ -4038,6 +4125,16 @@
                 ? `<div class="flex justify-between items-baseline"><span class="font-bold text-inkBlack">Valor confirmado</span><span class="font-serif text-2xl font-bold text-crimsonPrimary">${escTxt(formatCurrency(Number(o.valor_confirmado)))}</span></div>${Number(o.valor_confirmado) !== Number(o.total) ? `<p class="text-[11px] text-mutedSlate text-right">Estimativa do site era ${escTxt(formatCurrency(Number(o.total)))}</p>` : ''}`
                 : `<div class="flex justify-between items-baseline"><span class="font-bold text-inkBlack">Total estimado</span><span class="font-serif text-2xl font-bold text-inkBlack">${escTxt(formatCurrency(Number(o.total)))}</span></div><p class="text-[11px] text-mutedSlate text-right">A loja confirma o valor final.</p>`;
             const wa = `https://wa.me/${storeWhatsApp()}?text=${encodeURIComponent(`Olá, Casa dos Tecidos! Sobre o meu pedido nº ${o.codigo}:`)}`;
+            const payValue = Number(o.valor_confirmado != null ? o.valor_confirmado : o.total) || 0;
+            let payBlock = '';
+            if (o.pago_em) {
+                payBlock = `<div class="rounded-2xl p-4 bg-emerald-50 border border-emerald-200 text-sm"><p class="font-bold text-emerald-800">Pagamento confirmado</p><p class="text-xs text-emerald-700 mt-1">${o.pagamento === 'pix_site' ? 'PIX recebido' : 'Pago'} em ${escTxt(fmtDateTime(o.pago_em))}</p></div>`;
+            } else if (o.pagamento === 'pix_site' && !cancelled) {
+                payBlock = `<div class="space-y-2"><div class="rounded-2xl p-4 bg-softSurface border border-neutralBorder text-sm"><p class="font-bold text-inkBlack">Pagamento: PIX pelo site</p><p class="text-xs text-mutedSlate mt-1">Se você já pagou, aguarde: a loja confere o PIX e confirma aqui. Se ainda não pagou, use o QR Code ou o copia e cola.</p></div>${payValue > 0 ? pixBlockHtml(payValue, o.codigo) : ''}</div>`;
+            } else if (!cancelled) {
+                const forma = PAY_LABEL[o.forma_pagamento] || 'a combinar';
+                payBlock = `<div class="rounded-2xl p-4 bg-softSurface border border-neutralBorder text-sm"><p class="font-bold text-inkBlack">Pagamento ${pickup ? 'na loja' : 'na entrega'}</p><p class="text-xs text-mutedSlate mt-1">${escTxt(forma)}${o.forma_pagamento === 'dinheiro' && Number(o.troco_para) > 0 ? ` · troco para ${escTxt(formatCurrency(Number(o.troco_para)))}` : ''}</p></div>`;
+            }
 
             const res = document.getElementById('track-result');
             res.innerHTML = `
@@ -4045,7 +4142,7 @@
                     <p class="text-sm pt-3"><span class="font-mono text-lg font-bold text-crimsonPrimary">#${escTxt(o.codigo)}</span>${o.primeiro_nome ? ` · ${escTxt(o.primeiro_nome)}` : ''}</p>
                     <p class="text-xs text-mutedSlate">${escTxt(deliveryName)} · feito em ${escTxt(fmtDateTime(o.criado_em))}</p>
                 </div>
-                ${banner}${msg}${timeline}
+                ${banner}${msg}${payBlock}${timeline}
                 <div class="rounded-2xl bg-softSurface border border-neutralBorder p-4 space-y-3"><ul class="space-y-1.5">${items}</ul><div class="border-t border-neutralBorder pt-3 space-y-1">${total}</div></div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <p class="text-[11px] text-mutedSlate">Atualizado ${escTxt(fmtDateTime(o.atualizado_em))} · a página confere de novo a cada minuto</p>

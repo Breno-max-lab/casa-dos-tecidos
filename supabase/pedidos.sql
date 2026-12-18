@@ -41,6 +41,13 @@ alter table public.pedidos add column if not exists confirmado_em    timestamptz
 alter table public.pedidos add column if not exists valor_confirmado numeric(10,2) check (valor_confirmado >= 0);
 alter table public.pedidos add column if not exists msg_cliente      text check (char_length(msg_cliente) <= 500);
 
+-- pagamento (versão 3): PIX pelo site ou pagar na loja/entrega
+alter table public.pedidos add column if not exists pagamento       text not null default 'na_loja'
+                                                                    check (pagamento in ('pix_site','na_loja'));
+alter table public.pedidos add column if not exists forma_pagamento text check (forma_pagamento in ('dinheiro','pix','debito','credito'));
+alter table public.pedidos add column if not exists troco_para      numeric(10,2) check (troco_para >= 0 and troco_para < 100000);
+alter table public.pedidos add column if not exists pago_em         timestamptz;
+
 create index if not exists pedidos_criado_em_idx on public.pedidos (criado_em desc);
 create index if not exists pedidos_telefone_idx  on public.pedidos (cliente_telefone, criado_em desc);
 
@@ -73,6 +80,9 @@ declare
     v_item    jsonb;
     v_codigo  text;
     v_num     numeric;
+    v_pag     text := coalesce(nullif(p->>'pagamento', ''), 'na_loja');
+    v_forma   text := nullif(p->>'forma', '');
+    v_troco   numeric;
 begin
     if char_length(v_nome) < 2 or char_length(v_nome) > 80 then
         raise exception 'Informe seu nome.' using errcode = 'P0001';
@@ -98,6 +108,19 @@ begin
         end if;
     end loop;
 
+    if v_pag not in ('pix_site','na_loja') then
+        raise exception 'Forma de pagamento inválida.' using errcode = 'P0001';
+    end if;
+    if v_pag = 'pix_site' then
+        v_forma := 'pix';
+    elsif v_forma is not null and v_forma not in ('dinheiro','pix','debito','credito') then
+        raise exception 'Forma de pagamento inválida.' using errcode = 'P0001';
+    end if;
+    if v_forma = 'dinheiro' and v_pag = 'na_loja' then
+        v_troco := nullif(p->>'troco', '')::numeric;
+        if v_troco is not null and (v_troco < 0 or v_troco >= 100000) then v_troco := null; end if;
+    end if;
+
     -- contra abuso: no máximo 3 pedidos por telefone em 10 minutos e 60 por hora no total
     if (select count(*) from public.pedidos
         where cliente_telefone = v_tel and criado_em > now() - interval '10 minutes') >= 3 then
@@ -113,7 +136,7 @@ begin
     end loop;
 
     insert into public.pedidos (codigo, cliente_nome, cliente_telefone, entrega, endereco, cidade, observacao,
-                                itens, subtotal, desconto, frete, total)
+                                itens, subtotal, desconto, frete, total, pagamento, forma_pagamento, troco_para)
     values (v_codigo, v_nome, v_tel, v_entrega,
             left(nullif(btrim(p->>'endereco'), ''), 300),
             left(nullif(btrim(p->>'cidade'), ''), 120),
@@ -122,7 +145,8 @@ begin
             greatest(0, least(999999, coalesce((p->>'subtotal')::numeric, 0))),
             greatest(0, least(999999, coalesce((p->>'desconto')::numeric, 0))),
             greatest(0, least(999999, coalesce((p->>'frete')::numeric, 0))),
-            greatest(0, least(999999, coalesce((p->>'total')::numeric, 0))));
+            greatest(0, least(999999, coalesce((p->>'total')::numeric, 0))),
+            v_pag, v_forma, v_troco);
     return v_codigo;
 end $$;
 
@@ -157,7 +181,11 @@ as $$
         'frete',            p.frete,
         'total',            p.total,
         'valor_confirmado', p.valor_confirmado,
-        'msg_cliente',      p.msg_cliente
+        'msg_cliente',      p.msg_cliente,
+        'pagamento',        p.pagamento,
+        'forma_pagamento',  p.forma_pagamento,
+        'troco_para',       p.troco_para,
+        'pago_em',          p.pago_em
     )
     from public.pedidos p
     where p.codigo = upper(btrim(coalesce(p_codigo, '')))
@@ -189,4 +217,4 @@ create policy "Lojista altera pedidos"
 
 revoke all on public.pedidos from anon, authenticated;
 grant select on public.pedidos to authenticated;
-grant update (status, venda_pdv, obs_loja, confirmado_em, valor_confirmado, msg_cliente) on public.pedidos to authenticated;
+grant update (status, venda_pdv, obs_loja, confirmado_em, valor_confirmado, msg_cliente, pago_em) on public.pedidos to authenticated;
